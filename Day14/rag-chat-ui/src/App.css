@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  padding: 15px;
+}
+
+.header h1 {
+  margin-bottom: 8px;
+}
+
+.header p,
+footer {
+  color: #666;
+}
+
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+  color: #666;
+}
+
+.message {
+  padding: 15px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  max-width: 85%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  margin-left: auto;
+  background: #dcecff;
+}
+
+.message.assistant {
+  margin-right: auto;
+  background: #f0f1f3;
+}
+
+.message-content {
+  line-height: 1.6;
+}
+
+.citations {
+  border-top: 1px solid #ddd;
+  padding-top: 10px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.citations a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #1769aa;
+  text-decoration: none;
+}
+
+.citations a:hover {
+  text-decoration: underline;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 15px 0;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.input-area button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+
+.input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+}
