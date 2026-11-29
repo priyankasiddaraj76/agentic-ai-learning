@@ -1,0 +1,256 @@
+[
+  {
+    "question_id": "Q01",
+    "question": "What are the 2024 cumulative sequenced genome counts in NCBI Genome Datasets for Bacteria, Eukaryotes, and Archaea, and by what factor did each exceed the 2013 predictions?",
+    "reference_answer": "In 2024 NCBI Genome Datasets, there were 2,192,394 cumulative sequenced Bacterial genomes (4x the 2013 prediction), 43,014 Eukaryotic genomes (4x the 2013 prediction), and 24,035 Archaeal genomes (18x the 2013 prediction).",
+    "relevant_chunk_ids": [
+      "icqb_lecture1_bioinformatics_p05"
+    ],
+    "source": "icqb_lecture1_bioinformatics.pdf",
+    "page_numbers": [
+      5
+    ]
+  },
+  {
+    "question_id": "Q02",
+    "question": "What is the Antikythera Mechanism, when does it date from, and what astronomical and calendrical functions did its 37 meshed gears perform?",
+    "reference_answer": "Dating from c. 200 B.C., the Antikythera Mechanism is an ancient Greek analogue computer with 37 meshed gears that mimicked the movements and phases of the sun and moon, tracked a 19-year Metonic calendar, predicted solar eclipses, calculated the timing of Panhellenic games, and tracked the positions of the five other planets known at the time.",
+    "relevant_chunk_ids": [
+      "icqb_lecture1_bioinformatics_p16"
+    ],
+    "source": "icqb_lecture1_bioinformatics.pdf",
+    "page_numbers": [
+      16
+    ]
+  },
+  {
+    "question_id": "Q03",
+    "question": "How is maximum uncertainty (maximum entropy) defined in bits, and what are the maximum entropy values for a coin toss, a DNA nucleotide, and a protein amino acid?",
+    "reference_answer": "Maximum uncertainty (maximum entropy) is defined as log2(n) bits, where n is the number of possible states. For a coin toss (2 states) it is log2(2) = 1 bit; for a DNA nucleotide (4 states) it is log2(4) = 2 bits; and for a protein amino acid (20 states) it is log2(20) = 4.32 bits.",
+    "relevant_chunk_ids": [
+      "icqb_lecture1_bioinformatics_p29"
+    ],
+    "source": "icqb_lecture1_bioinformatics.pdf",
+    "page_numbers": [
+      29
+    ]
+  },
+  {
+    "question_id": "Q04",
+    "question": "What distinguishes GeneMark from GeneMark.hmm in how they evaluate DNA sequences and predict genes?",
+    "reference_answer": "GeneMark evaluates protein-coding potential within a sliding window using Markov models of coding and non-coding regions for prokaryotic species, making it sensitive to local variations in coding potential. In contrast, GeneMark.hmm predicts genes and intergenic regions across a sequence as a whole using hidden Markov models reflecting the grammar of gene organization, identifying the most likely parse into protein-coding genes (with possible introns) and intergenic regions.",
+    "relevant_chunk_ids": [
+      "icqb_lecture1_bioinformatics_p39"
+    ],
+    "source": "icqb_lecture1_bioinformatics.pdf",
+    "page_numbers": [
+      39
+    ]
+  },
+  {
+    "question_id": "Q05",
+    "question": "What are the five major differences between Python 2 and Python 3 listed in the lecture?",
+    "reference_answer": "The five notable differences are: (1) input functions: raw_input() in Python 2 vs. input() in Python 3; (2) print syntax: print \"Hello\" statement vs. print(\"Hello\") function; (3) integer division: 5/2 = 2 in Python 2 vs. 5/2 = 2.5 in Python 3; (4) range iterators: xrange() vs. range(); and (5) string types: UNICODE strings vs. ASCII strings.",
+    "relevant_chunk_ids": [
+      "icqb_lecture5_biopython_p03"
+    ],
+    "source": "icqb_lecture5_biopython.pdf",
+    "page_numbers": [
+      3
+    ]
+  },
+  {
+    "question_id": "Q06",
+    "question": "How do Python's doctest and unittest modules differ in how they perform software testing?",
+    "reference_answer": "doctest is a simple automated Python session testing framework that searches for test examples embedded directly inside docstring documentation, runs them, and verifies the outputs. unittest is a full unit testing framework suited for large, complex projects that loads and runs individual test cases or test suites and reports the results.",
+    "relevant_chunk_ids": [
+      "icqb_lecture5_biopython_p11"
+    ],
+    "source": "icqb_lecture5_biopython.pdf",
+    "page_numbers": [
+      11
+    ]
+  },
+  {
+    "question_id": "Q07",
+    "question": "In Biopython, what classes and modules are used to represent sequence data, sequence features, phylogenetic data, and molecular structures?",
+    "reference_answer": "In Biopython, sequence data is represented by the Seq class and described with metadata by the SeqRecord class, while sequence features are represented by SeqFeature objects. Phylogenetic data is imported into Tree and Clade objects and analyzed via the Bio.Phylo module, and molecular structure data is imported into Structure objects and analyzed using the Bio.PDB module.",
+    "relevant_chunk_ids": [
+      "icqb_lecture5_biopython_p17",
+      "icqb_lecture5_biopython_p18"
+    ],
+    "source": "icqb_lecture5_biopython.pdf",
+    "page_numbers": [
+      17,
+      18
+    ]
+  },
+  {
+    "question_id": "Q08",
+    "question": "What four RNA-seq processing and analysis tasks can the Python-based HTSeq framework perform?",
+    "reference_answer": "HTSeq can: (1) assess sequencing run quality by providing statistical summaries of quality scores and plotting base calls and base-call qualities by read position; (2) read annotation data from General Feature Format (GFF) files; (3) count and plot the number of reads covering a specific chromosome or genome section; and (4) count how many reads fall into the exon regions of each gene in an RNA-seq run.",
+    "relevant_chunk_ids": [
+      "icqb_lecture5_biopython_p23"
+    ],
+    "source": "icqb_lecture5_biopython.pdf",
+    "page_numbers": [
+      23
+    ]
+  },
+  {
+    "question_id": "Q09",
+    "question": "What gambling problem did the Chevalier de Méré ask Blaise Pascal to solve, and what exact probability did Pascal and Pierre de Fermat calculate?",
+    "reference_answer": "The Chevalier de Méré asked why he was losing money betting at even odds on rolling at least one double six in 24 rolls of a pair of dice, which he believed had at least a 50% chance of success. Pascal and Pierre de Fermat calculated that the true probability of rolling at least one double six in 24 rolls is P = 0.4914.",
+    "relevant_chunk_ids": [
+      "icqb_lecture7_p03"
+    ],
+    "source": "icqb_lecture7.pdf",
+    "page_numbers": [
+      3
+    ]
+  },
+  {
+    "question_id": "Q10",
+    "question": "How do binomial and hypergeometric distributions differ in sampling, and how is the hypergeometric distribution applied to pathway gene expression analysis?",
+    "reference_answer": "A binomial distribution models experiments with replacement (where the probability of success remains constant across trials), whereas a hypergeometric distribution models experiments without replacement. In pathway analysis, if N is the total number of genes, n is the number of genes in a pathway, and K is the number of differentially expressed genes, the number of differentially expressed genes falling in the pathway follows the hypergeometric distribution H(K, n, N).",
+    "relevant_chunk_ids": [
+      "icqb_lecture7_p07",
+      "icqb_lecture7_p09"
+    ],
+    "source": "icqb_lecture7.pdf",
+    "page_numbers": [
+      7,
+      9
+    ]
+  },
+  {
+    "question_id": "Q11",
+    "question": "What is the probability of getting at least one false positive when running 20 independent statistical tests at a p-value threshold of 0.05, and what statistical adjustments can correct for multiple testing?",
+    "reference_answer": "When running 20 tests at p = 0.05, the probability of having zero false positives is B(20, 0.05) = 0.358, which leaves a 0.642 (64.2%) chance of at least one false positive. Statistical adjustments such as the Benjamini-Hochberg procedure or Bonferroni correction should be used to account for multiple tests.",
+    "relevant_chunk_ids": [
+      "icqb_lecture7_p17"
+    ],
+    "source": "icqb_lecture7.pdf",
+    "page_numbers": [
+      17
+    ]
+  },
+  {
+    "question_id": "Q12",
+    "question": "What do the R functions save.image(), save(), dump(), and write.csv() do when exporting data?",
+    "reference_answer": "save.image() saves the entire R workspace to a .RData file; save(data, file=\"filename.rda\") saves specific data in a compact R binary file; dump(data, \"filename.Rdmpd\") saves data in R text format; and write.csv(test_data, \"test.csv\") exports data to a CSV text file.",
+    "relevant_chunk_ids": [
+      "icqb_lecture7_p25"
+    ],
+    "source": "icqb_lecture7.pdf",
+    "page_numbers": [
+      25
+    ]
+  },
+  {
+    "question_id": "Q13",
+    "question": "What are the definitions of FASTQ, FASTA, SAM, and BAM sequencing file formats?",
+    "reference_answer": "FASTQ is a text-based format storing both sequence data and quality scores; FASTA is a format storing sequence data in plain text; SAM is a tab-delimited text file containing sequence alignment data; and BAM is the binary version of a SAM file.",
+    "relevant_chunk_ids": [
+      "icqb_lecture8_acu_p09"
+    ],
+    "source": "icqb_lecture8_acu.pdf",
+    "page_numbers": [
+      9
+    ]
+  },
+  {
+    "question_id": "Q14",
+    "question": "In De Bruijn graph genome assembly, what do vertices and edges represent in an Eulerian cycle approach, and why is it preferred over a Hamiltonian cycle approach?",
+    "reference_answer": "In the Eulerian cycle De Bruijn graph approach, vertices represent (k-1)-mers and edges represent k-mers, and assembly requires visiting each edge once, which is computationally easier to solve than the Hamiltonian cycle approach (where vertices are k-mers and each vertex must be visited once).",
+    "relevant_chunk_ids": [
+      "icqb_lecture8_acu_p21"
+    ],
+    "source": "icqb_lecture8_acu.pdf",
+    "page_numbers": [
+      21
+    ]
+  },
+  {
+    "question_id": "Q15",
+    "question": "What are the three components of the Staphylococcus aureus chromosomal genome, and why do mobile genetic elements complicate phylogenetic reconstruction?",
+    "reference_answer": "The S. aureus chromosomal genome consists of (1) a stable core (used for MLST), (2) a variable core (including surface proteins/spa-types and some virulence factors), and (3) mobile genetic elements (integrated pro-phages, pathogenicity islands, transposons, and insertion sequences). Mobile elements do not follow tree-like evolution, so they are excluded from core-genome SNP phylogenetic trees and analyzed separately.",
+    "relevant_chunk_ids": [
+      "icqb_lecture8_acu_p26",
+      "icqb_lecture8_acu_p28"
+    ],
+    "source": "icqb_lecture8_acu.pdf",
+    "page_numbers": [
+      26,
+      28
+    ]
+  },
+  {
+    "question_id": "Q16",
+    "question": "How do alpha diversity and beta diversity differ in microbiome analyses, and what metrics or visualizations are used for each?",
+    "reference_answer": "Alpha diversity measures diversity within a single sample based on taxa richness (number of species present, e.g., Chao index) and evenness (abundance distribution of species, e.g., Shannon index). Beta diversity compares samples to one another by measuring genetic distance or dissimilarity between sample pairs (e.g., using UniFrac) and is commonly visualized via Principal Coordinate Analysis (PCoA) or hierarchical clustering.",
+    "relevant_chunk_ids": [
+      "icqb_lecture8_acu_p73",
+      "icqb_lecture8_acu_p74",
+      "icqb_lecture8_acu_p75",
+      "icqb_lecture8_acu_p76"
+    ],
+    "source": "icqb_lecture8_acu.pdf",
+    "page_numbers": [
+      73,
+      74,
+      75,
+      76
+    ]
+  },
+  {
+    "question_id": "Q17",
+    "question": "How do RT-qPCR, cDNA Microarray, and RNA-Seq compare in dynamic range, multiplexing capability, and quantification method?",
+    "reference_answer": "RT-qPCR uses PCR-based cDNA quantification with single-molecule sensitivity and >6-decade dynamic range, but low multiplexing (one gene per sample). Microarrays typically do not require PCR and offer high genome-wide multiplexing with analog fluorescence-based quantification, but have a ~4-decade dynamic range. RNA-Seq provides digital quantification by counting reads with high genome-wide multiplexing and a ~6-decade dynamic range using end-point PCR detection.",
+    "relevant_chunk_ids": [
+      "icqb_lecture9_sims_p08"
+    ],
+    "source": "icqb_lecture9_sims.pdf",
+    "page_numbers": [
+      8
+    ]
+  },
+  {
+    "question_id": "Q18",
+    "question": "How is strand specificity achieved in mammalian RNA-Seq library preparation?",
+    "reference_answer": "Strand specificity is achieved by incorporating dUTP during second-strand cDNA synthesis, followed by end repair, phosphorylation, and adapter ligation, and then digesting the uracil-containing second strand using Uracil DNA Glycosylase and Endonuclease VIII prior to PCR amplification.",
+    "relevant_chunk_ids": [
+      "icqb_lecture9_sims_p14"
+    ],
+    "source": "icqb_lecture9_sims.pdf",
+    "page_numbers": [
+      14
+    ]
+  },
+  {
+    "question_id": "Q19",
+    "question": "What are the experimental steps of ribosome profiling with RNA-Seq, and what periodicity signature is observed across the gene body?",
+    "reference_answer": "In ribosome profiling, cells are treated with cycloheximide and lysed, digested with RNase I, and monosomes (80S) are isolated via a sucrose gradient. Ribosomal footprints are then gel-purified, ligated to adapters, reverse-transcribed, and sequenced. Across the gene body, the ribosome footprint density exhibits a 3-nucleotide periodicity (corresponding to a frequency peak at ~0.33 nucleotides^-1 in the power spectral density).",
+    "relevant_chunk_ids": [
+      "icqb_lecture9_sims_p16",
+      "icqb_lecture9_sims_p17"
+    ],
+    "source": "icqb_lecture9_sims.pdf",
+    "page_numbers": [
+      16,
+      17
+    ]
+  },
+  {
+    "question_id": "Q20",
+    "question": "How does CITE-seq enable simultaneous measurement of mRNA transcripts and cell-surface proteins in single cells?",
+    "reference_answer": "CITE-seq uses DNA-barcoded antibodies that bind cell-surface proteins prior to single-cell droplet encapsulation. After cell lysis in droplets, both cellular mRNAs and antibody-derived oligos hybridize to reverse transcription oligos carrying a shared cell barcode, after which cDNA and antibody-oligo products are size-selected into separate libraries for sequencing.",
+    "relevant_chunk_ids": [
+      "icqb_lecture9_sims_p31"
+    ],
+    "source": "icqb_lecture9_sims.pdf",
+    "page_numbers": [
+      31
+    ]
+  }
+]
