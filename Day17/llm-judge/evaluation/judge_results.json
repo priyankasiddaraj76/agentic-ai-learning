@@ -1,0 +1,143 @@
+[
+    {
+        "question_id": "Q001",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim in the generated answer is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer captures the exact information from the reference answer using valid and semantically equivalent paraphrasing.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q002",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim in the generated answer is directly supported by the retrieved context, including the formulas and specific values.",
+        "correctness_reason": "The generated answer fully and correctly answers the question, matching the reference answer well with acceptable semantic equivalence (using 'protein residue' instead of 'protein amino acid').",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q003",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer regarding the -35 and -10 consensus sequences is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer accurately matches the reference answer and correctly identifies both consensus sequences for prokaryotic promoters.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q004",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer accurately captures all points mentioned in the reference answer regarding the differences between Python 2 and Python 3 without any errors or omissions.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q005",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer accurately captures all the key points from the reference answer using valid paraphrasing without any errors or omissions.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q006",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every factual claim in the generated answer is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer completely and accurately reflects the reference answer using valid semantic paraphrasing.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q007",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer, including the specific dataset example and the calculated mean and median values, is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer accurately captures the core explanation from the reference answer, correctly explaining why the median is preferred using the exact example and numerical changes provided in the lecture and reference.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q008",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer is directly supported by the retrieved context, including the descriptions of FASTA, FASTQ, SAM, and BAM.",
+        "correctness_reason": "The generated answer fully and accurately captures the definitions of all four file formats as outlined in the reference answer, utilizing appropriate semantic equivalents without introducing errors or omissions.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q009",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim in the generated answer (polycistronic transcripts, lack of a poly(A) tail, and the need for rRNA depletion) is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer fully and accurately addresses the question, matching the reference answer while appropriately phrasing the biological details based on the context.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q010",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer is directly supported by the retrieved context, including early barcoding/pooling during reverse transcription in one tube, linear pre-amplification by in vitro transcription to reduce PCR cycles/bias, and sequencing the 3'-end of transcripts.",
+        "correctness_reason": "The generated answer completely and accurately answers the question by capturing all key points from the reference answer with appropriate semantic paraphrasing, omitting no crucial details and introducing no factual errors.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q011",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "All factual claims made in the generated answer are fully supported by the provided context, mentioning Seq objects, alphabet properties, SeqRecord/SeqFeature, and the specific sequence operation methods.",
+        "correctness_reason": "The generated answer completely and accurately answers the question by identifying the core sequence classes/objects and the sequence operation methods provided by the Bio.Seq.Seq class, matching the reference answer closely.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q012",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer is directly supported by the provided context, including the definitions of alpha and beta diversity, richness, evenness, and the specific metrics mentioned (Chao index, Shannon index, and UniFrac).",
+        "correctness_reason": "The generated answer captures all the key information present in the reference answer accurately, fully explaining how alpha and beta diversity differ and correctly identifying their respective metrics and methods with no omissions or errors.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    },
+    {
+        "question_id": "Q013",
+        "faithfulness_score": 2,
+        "correctness_score": 3,
+        "faithfulness_reason": "The generated answer includes a major claim about the horizontal transfer of the mecA gene at a rate of 2.1 plasmids per decade, which is completely absent from the retrieved context.",
+        "correctness_reason": "While the answer correctly identifies the substitution rate and TMRCA from the reference answer, it includes an unsupported extra claim regarding the horizontal transfer rate of the mecA gene.",
+        "unsupported_claims": [
+            "further demonstrates that horizontal transfer of the mecA gene occurs at a rate of 2.1 plasmids per decade."
+        ],
+        "identified_errors": [
+            "Invented data regarding mecA gene horizontal transfer rate not found in context or reference."
+        ]
+    },
+    {
+        "question_id": "Q014",
+        "faithfulness_score": 5,
+        "correctness_score": 3,
+        "faithfulness_reason": "Every claim made in the generated answer regarding RT-qPCR and RNA-Seq is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer is partially correct with important omissions. It completely leaves out any comparison or information regarding cDNA Microarrays, which was explicitly asked for in the question and provided in the reference answer.",
+        "unsupported_claims": [],
+        "identified_errors": [
+            "Omission of cDNA Microarray details."
+        ]
+    },
+    {
+        "question_id": "Q015",
+        "faithfulness_score": 5,
+        "correctness_score": 5,
+        "faithfulness_reason": "Every claim made in the generated answer regarding what the document mentions and what it lacks is directly supported by the retrieved context.",
+        "correctness_reason": "The generated answer correctly identifies that the question cannot be answered using the provided context and appropriately abstains, matching the reference answer completely.",
+        "unsupported_claims": [],
+        "identified_errors": []
+    }
+]
