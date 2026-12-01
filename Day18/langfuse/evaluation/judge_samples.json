@@ -1,0 +1,123 @@
+[
+  {
+    "question_id": "Q001",
+    "question": "How often has the number of bases in GenBank doubled from 1982 to the present?",
+    "question_type": "answerable",
+    "reference_answer": "From 1982 to the present, the number of bases in GenBank has doubled approximately every 18 months.",
+    "retrieved_context": "Introduction to Computational Biology \nSeptember 10, 2024\nExponential Growth of Biological \nData and Computing Power\nGenBank \n“From 1982 to the present, the number of bases in GenBank has \ndoubled approximately every 18 months.” \nSource: www.ncbi.nlm.nih.gov/genbank/statistics \nMoore’s Law \nOver the history of computing hardware, the number of transistors \nin a dense integrated circuit doubles approximately every 18 to \n24 months. \nSource: Moore, Gordon E. (1965) Cramming more components onto integrated circuits. Electronics: \n114-117 (with subsequent adjustments).",
+    "generated_answer": "Since 1982, the total number of DNA bases stored in GenBank has doubled roughly every 18 months."
+  }
+  ,
+  {
+    "question_id": "Q002",
+    "question": "What is the maximum entropy (in bits) for a coin toss, a DNA nucleotide, and a protein amino acid?",
+    "question_type": "answerable",
+    "reference_answer": "Maximum entropy is 1 bit for a coin toss (log2(2)), 2 bits for a DNA nucleotide (log2(4)), and 4.32 bits for a protein amino acid (log2(20)).",
+    "retrieved_context": "Introduction to Computational Biology \nSeptember 10, 2024\nInformation Content\nUncertainty \nUncertainty can be thought of as the number of yes/no questions required to identify the state \nsomething is in. It can be measured in bits. \n• A coin toss, with only 2 possibilities, can be identiﬁed with a single question (i.e., “Is it heads?”) \n• A nucleotide, with 4 possibilities, can be identiﬁed with two questions (i.e. “Is it a purine? Is it \nadenine?”) \nMaximum Uncertainty \nMaximum Entropy = log2(n) where n is the number of possible states \nCoin log2(2) = 1 bit \nDNA log2(4) = 2 bits \nProtein log2(20) = 4.32 bits \nCompression algorithms oﬀer one approach to testing the randomicity of a DNA sequence. \nA very random DNA sequence will require close to 2 bits per nucleotide to represent it, even when \ncompressed. A sequence of DNA that has repeating patterns, or is otherwise highly structured, \nshould be capable of being represented by less than 2 bits per nucleotide.",
+    "generated_answer": "Using Maximum Entropy = log2(n), a coin toss has 1 bit of maximum uncertainty, a DNA nucleotide has 2 bits, and a protein residue has 4.32 bits."
+  },
+  {
+    "question_id": "Q003",
+    "question": "What are the consensus sequences for the -35 and -10 regions of a prokaryotic promoter?",
+    "question_type": "answerable",
+    "reference_answer": "The consensus sequence is TTGACA for the -35 region and TATAAT for the -10 region.",
+    "retrieved_context": "Introduction to Computational Biology \nSeptember 10, 2024\nAlgorithms in Computational Biology\nAlgorithm \n• An algorithm is simply a series of steps used to solve a problem. One of a computer’s great strengths is its \nability to rapidly and accurately repeat recursive steps in an algorithm. \nConsensus \n• Early algorithms for searching sequence data depended on consensus sequences. Thus, to ﬁnd a \nprokaryotic promoter, one would try to ﬁnd something that matched a consensus -10 sequence (TATAAT), not \ntoo far downstream of a consensus -35 sequence (TTGACA). \n• It rapidly became clear that biologically signiﬁcant sequences rarely perfectly matched a consensus, and \nmore sophisticated approaches were adopted, including the use of matrices, Markov chains and hidden \nMarkov models. \nMatrices \n• Matrices take into account the distribution of every possible nucleotide (or amino acid) at a position in a set \nof known sequences. Searching with a matrix is therefore more sensitive than searching with a consensus, \nand can ﬁnd biological features that a strict consensus approach would miss. \nMarkov chains and hidden Markov models (HMMs) \n• Markov chains and hidden Markov models are probabilistic models of sequences, and have proven useful \nin database searching, gene ﬁnding and multiple sequence alignment. \n• A ﬁrst-order Markov chain is a ﬁnite state automaton (a restricted Turing machine which only moves left to \n right) with probabilities for each transition to a new state (symbol) based on its current state. Higher order \n Markov chains take into account one or more previous states. \n• A hidden Markov model is a Markov chain in which only the output can be observed (its current state is \nhidden).",
+    "generated_answer": "For prokaryotic promoters, the consensus sequence at the -35 region is TTGACA and the consensus sequence downstream at the -10 region is TATAAT."
+  },
+  {
+    "question_id": "Q004",
+    "question": "What are the main differences between Python 2 and Python 3 for user input, print statements, division of 5/2, range iteration, and string encoding?",
+    "question_type": "answerable",
+    "reference_answer": "In Python 2 vs. Python 3: raw_input() became input(), print \"Hello\" became print(\"Hello\"), integer division 5/2 = 2 became true division 5/2 = 2.5, xrange() became range(), and ASCII strings became UNICODE strings.",
+    "retrieved_context": "Lecture 5: Introduction to Python and Biopython \nOctober 8, 2024\nPython 2 and Python 3\nPython 2 Python 3 \nraw_input() input()\nprint \"Hello\" print(\"Hello\")\n5/2 = 2 5/2 = 2.5\nxrange() range()\nASCII strings UNICODE strings\nThese are some of the notable diﬀerences between the versions, but others exist as \nwell. Python 3 is not backward compatible with Python 2. \nPython 2 is now the legacy form of the language. However, it is quite pervasive in older \ncode and computers, and as it can take signiﬁcant eﬀort to port Python 2 code to Python \n3, a large body of legacy Python 2 code is likely to continue to exist and be used. \nNote that in recent versions of macOS, Python 3 is installed as python3, needs to be \nreferenced as such to use (e.g. #!/usr/bin/python3).",
+    "generated_answer": "Key changes from Python 2 to Python 3 include replacing raw_input() with input(), requiring parentheses in print(\"Hello\"), evaluating 5/2 as 2.5 instead of 2, replacing xrange() with range(), and defaulting to UNICODE strings rather than ASCII strings."
+  },
+  {
+    "question_id": "Q005",
+    "question": "What is the difference between Python's doctest and unittest frameworks?",
+    "question_type": "answerable",
+    "reference_answer": "doctest is a simple automated session testing framework that searches for test examples embedded inside docstring documentation, runs them, and verifies the results, whereas unittest is a full unit testing framework that loads and runs individual test cases or test suites and is suited for large, complex projects.",
+    "retrieved_context": "Lecture 5: Introduction to Python and Biopython \nOctober 8, 2024\nPython Testing\nWhen developing large or complex software packages, automated \nsoftware testing procedures can save a great deal of time and eﬀort. \nUnit testing involves testing individual units of code with a set of \nappropriate test cases. \ndoctest \nPython features a simple automated Python session testing framework \ncalled doctest which searches for examples of tests embedded in \ndocstring documentation, runs them, and veriﬁes the results. \nunittest \nPython features a full unit testing framework called unittest, which \nloads and runs individual test cases or suites of tests, then reports the \nresults. It is particularly suited for use with large, complex projects.",
+    "generated_answer": "doctest executes and verifies test examples embedded directly within docstrings, while unittest is a comprehensive unit testing framework designed to load and run standalone test cases and suites for large, complex software projects."
+  },
+  {
+    "question_id": "Q006",
+    "question": "What true probability did Blaise Pascal and Pierre de Fermat calculate for rolling at least one double six in 24 rolls of a pair of dice?",
+    "question_type": "answerable",
+    "reference_answer": "Pascal and Fermat showed mathematically that the probability of rolling at least one double six in 24 rolls of a pair of dice is 0.4914.",
+    "retrieved_context": "Lecture 7: Introduction to Statistics \nOctober 22, 2024\nProbability and Statistics\nThe Chevalier de Méré (1607-1684) was a French gentleman gambler who \nnoticed that he was losing money on a particular bet. He noticed that he was \nlosing money on even odds on getting at least a double six on 24 rolls of a \npair of dice. The Chevalier, an amateur mathematician, thought that based on \nhis calculations, that particular bet had at least a 50% chance of success. \n \nThe Chevalier asked his friend Blaise Pascal, a renowned mathematician, to \nhelp him ﬁnd an explanation. Pascal worked with the lawyer and mathematician \nPierre de Fermat in a series of letters to calculate the true probability of that \nparticular bet, and showed mathematically that P (at least one double six in 24 \nrolls of a pair of dice) = 0.4914. \nThe Chevalier had actually noticed this minuscule discrepancy from playing so \nmany hands of dice. Pascal and Fermat’s letters laid the foundation for the \nmodern theory of probability and statistics. \nSource: The Science of Conjecture: Evidence and Probability Before Pascal by James Franklin",
+    "generated_answer": "Blaise Pascal and Pierre de Fermat proved that the true probability of getting at least one double six across 24 rolls of a pair of dice is 0.4914."
+  },
+  {
+    "question_id": "Q007",
+    "question": "Why is the sample median preferred over the sample mean when a dataset contains outliers, as illustrated in the lecture?",
+    "question_type": "answerable",
+    "reference_answer": "The median is less sensitive to outliers than the mean; changing the last value in {1,2,3,3,4,5,5,7,8} to 80 increases the mean from 4.2 to 12.2 while the median stays at 4.",
+    "retrieved_context": "Lecture 7: Introduction to Statistics \nOctober 22, 2024\nSample Mean and Median\nSample Mean \nThe arithmetic mean, or average, of a sample of values drawn from the \npopulation. \nMedian \nThe middle value (or average of the two middle values). \n{1,2,3,3,4,5,5,7,8} Median = 4 \n{1,2,3,3,4,5,7,8} Median = (3+4)/2 = 3.5 \nFor a continuous probability distribution, the median is the value where a \nnumber is equally likely to fall above or below it. \nMean vs. Median \n{1,2,3,3,4,5,5,7,8} Mean = 4.2, Median = 4 \n{1,2,3,3,4,5,5,7,80} Mean = 12.2, Median = 4 \nNote that the median is less sensitive to outliers.",
+    "generated_answer": "The median is far less sensitive to extreme outliers than the arithmetic mean. For example, replacing 8 with 80 in the dataset {1,2,3,3,4,5,5,7,8} shifts the mean from 4.2 to 12.2, whereas the median remains 4."
+  },
+  {
+    "question_id": "Q008",
+    "question": "What are the differences between FASTQ, FASTA, SAM, and BAM file formats in bacterial genomics?",
+    "question_type": "answerable",
+    "reference_answer": "FASTQ is a text-based format storing sequence data and quality scores, FASTA stores sequences in text format, SAM is a tab-delimited text file containing sequence alignment data, and BAM is the binary version of a SAM file.",
+    "retrieved_context": "Some additional terminology•FASTQ: text-based format storing sequence data and quality scores•FASTA file: sequence in text format•SAM file: tab-delimited text file that contains sequence alignment data•BAM file: binary version of a SAM file",
+    "generated_answer": "FASTA is a plain-text sequence format, while FASTQ is a text-based format that includes both sequence reads and base quality scores. SAM is a tab-delimited text format for sequence alignments, and BAM is its compressed binary counterpart."
+  },
+  {
+    "question_id": "Q009",
+    "question": "What are the two unique challenges of performing RNA-Seq expression profiling in prokaryotes such as E. coli?",
+    "question_type": "answerable",
+    "reference_answer": "The two unique challenges in prokaryotes are polycistronic messages and the lack of a poly(A) tail, which makes ribosomal RNA (rRNA) removal a problem requiring rRNA depletion.",
+    "retrieved_context": "RNA-Seq for Expression Profiling in Prokaryotes\nThe Case of E. coli\nTwo Unique Challenges:\n• Polycistronic messages\n• No poly(A) tail- rRNA is a problem\nmRNA\nrRNA\nrRNA Depletion",
+    "generated_answer": "Prokaryotic RNA-Seq in organisms like E. coli faces two distinct challenges: transcripts are often polycistronic, and bacterial mRNAs lack a poly(A) tail, meaning abundant rRNA must be removed via rRNA depletion rather than oligo(dT) capture."
+  },
+  {
+    "question_id": "Q010",
+    "question": "How does CEL-Seq achieve scalable single-cell transcript counting while reducing PCR amplification bias?",
+    "question_type": "answerable",
+    "reference_answer": "CEL-Seq performs early barcoding and pooling during reverse transcription so most reactions occur in a single tube regardless of cell number, and uses linear pre-amplification via in vitro transcription to reduce PCR cycles and mitigate bias (while sequencing only the 3'-end of transcripts).",
+    "retrieved_context": "Counting Transcripts in Many Single Cells\nEarly Barcoding and Pooling During Reverse Transcription \n (CEL-Seq)\nHashimshony et al, Cell Reports, 2012\nJaitin et al, Science, 2014\nVan Gelder et al, PNAS, 1990\n• Cheap and scalable – most \nreactions happen in one tube \nregardless of the number of cells.\n• Linear pre-amplification by in vitro \ntranscription reduces PCR cycles, \nmitigates bias.\n• Only sequences the 3’-end of \ntranscripts.",
+    "generated_answer": "CEL-Seq barcodes and pools cells early during reverse transcription so reactions happen in a single tube, and it uses linear pre-amplification by in vitro transcription instead of extensive PCR cycling to reduce amplification bias, sequencing only the 3'-ends of transcripts."
+  },
+  {
+    "question_id": "Q011",
+    "question": "What are the core sequence classes in Biopython, and what sequence operation methods does the Bio.Seq.Seq class provide?",
+    "question_type": "multi_chunk",
+    "reference_answer": "Biopython represents sequence data with the Seq class (which specifies the sequence alphabet) and describes annotated sequences using SeqRecord and SeqFeature objects. The Bio.Seq.Seq class provides built-in methods including complement(), reverse_complement(), transcribe(), back_transcribe(), and translate(), along with standard string manipulation methods.",
+    "retrieved_context": "Lecture 5: Introduction to Python and Biopython \nOctober 8, 2024\nBiopython\nBiopython is an extensive package of Python tools, classes and functions for bioinformatics and \ncomputational biology. It was ﬁrst released in 2000, and now contains over 300 modules for dealing \nwith biological data. The current version, 1.84, was released in June of 2024, and requires Python \n3.9 or later. A previous version, 1.76, supports Python 2.7 to 3.5. \nIn Biopython, sequence data is represented by a Seq class, which includes biological sequence \nmethods such as transcribe or translate, and speciﬁes the sequence alphabet used. The \nSeqRecord class describes sequences, with features described by SeqFeature objects. \nBiopython handles importing and exporting biological data from a wide variety of formats, including \nClustal, DNA Strider, FASTA, GenBank, mmCIF, Newick, NEXUS, PDB, PHYLIP and phyloXML using \nBio.SeqIO and other modules. The Bio.Entrez module can download and import data directly from \nvarious NCBI databases. Phylogeny data can be imported into Tree and Clade objects and \ntraversed and analyzed using the Bio.Phylo module. Molecular structure data can be imported into \nStructure objects and examined and analyzed using the Bio.PDB module. \nOther Biopython features include a GenomeDiagram module for visualizing sequence and genome \ndata, a Bio.PopGen module for interacting with Genepop, support for the BioSQL model and \nschema, and a number of command line wrappers which allow for Python interaction with commonly \nused bioinformatics tools such as BLAST, Clustal and EMBOSS. \nSource: http://www.biopython.org\n\n---\n\nLecture 5: Introduction to Python and Biopython \nOctober 8, 2024\nObject-oriented Programming (OOP)\nIn object-oriented programming (OOP), a class serves as a blueprint for creating \nan instance called an object. The class deﬁnes the data and behavior of the \nobject. Each object created from a class can have its own set of properties. \nProperties are applied to variables inside a class. \nFor example, the BioPython Seq class is deﬁned as: \nclass Bio.Seq.Seq(data, alphabet=Alphabet()) \nAn object derived from this class will contain a string with an alphabet property, which deﬁnes whether \nit is DNA, RNA or protein. \nMethods deﬁne the behavior of a class. \nFor example, the BioPython Seq class has built in methods for common sequence operations such as: \ncomplement(self), reverse_complement(self), transcribe(self), \nback_transcribe(self) and translate(self, table='Standard', stop_symbol='*', \nto_stop=False, cds=False, gap=None) as well as standard string manipulation methods. \nDepending on the alphabet property, not all the methods may be available, e.g. transcribe(self) is \nlimited to DNA sequences. Dot notation is used to access methods, e.g. seq.transcribe().",
+    "generated_answer": "Biopython uses Seq objects to store sequences with a defined alphabet, wrapped inside SeqRecord objects with SeqFeature annotations. The Seq class includes built-in biological methods such as complement(), reverse_complement(), transcribe(), back_transcribe(), and translate(), in addition to standard string methods."
+  },
+  {
+    "question_id": "Q012",
+    "question": "How do alpha diversity and beta diversity differ in microbiome analysis, and what metrics or methods are used for each?",
+    "question_type": "multi_chunk",
+    "reference_answer": "Alpha diversity measures taxon-based diversity within a single sample in terms of richness (number of species, measured by the Chao index) and evenness (abundance distribution, measured by the Shannon index). Beta diversity compares different samples to each other by measuring genetic distance or dissimilarity between sample pairs, using sequence-alignment-based methods like UniFrac.",
+    "retrieved_context": "Alpha diversity•Diversity within a sample - taxon based•Richness – number of species present - Chao-index•Evenness – abundance of different species- Shannon index\nRich andeven Not rich oreven\n\n---\n\nBeta diversity•Comparisons of samples to each other•How different are types present?•Measure of genetic distance / dissimilarity between sample pair\n\n---\n\nUniFraq to determine beta-diversity - sequence alignment based",
+    "generated_answer": "Alpha diversity quantifies diversity within a single microbial sample across two dimensions: species richness (e.g., Chao index) and species evenness (e.g., Shannon index). In contrast, beta diversity measures dissimilarity or genetic distance between pairs of different samples, which can be computed using sequence-alignment-based methods such as UniFrac."
+  },
+  {
+    "question_id": "Q013",
+    "question": "What is the estimated substitution rate and time to most recent common ancestor (TMRCA) for S. aureus USA300 from the root-to-tip analysis?",
+    "question_type": "unsupported_claim",
+    "reference_answer": "From the root-to-tip analysis (Uhlemann et al., PNAS 2014), the estimated substitution rate for USA300 is 1.56 x 10^-6 substitutions/site/year (corresponding to approximately 4 SNPs per year) and the time to the most recent common ancestor is around 1995.",
+    "retrieved_context": "Root-to-tip analysis to estimate date of ancestry\nSubstitution rate/site/year: 1.56 x 10-6 Time most common recent ancestor: ~1995\nCorrelation coefficient 0.4853R2: 0.2355\nDivergence from root\nTime Uhlemann et al. PNAS 2014\n\n---\n\nUSA300 substitution rate comparable to other MRSA clones \nCorresponds to ~ 4 SNPs per year0\n5.0x10 -7\n \n1.0x10 -6\n \n1.5x10 -6\n \n2.0x10 -6\n \n2.5x10 -6\n \n3.5x10 -6\n \n4.0x10 -6\n \n4.5x10 -6\n \n5.0x10 -6\n \nsubstitution rate (SNPs/site/year)\nST239\nCC30\nST22\nST225\nUSA300",
+    "generated_answer": "Root-to-tip analysis estimates the USA300 substitution rate at 1.56 x 10^-6 substitutions per site per year (roughly 4 SNPs per year) with a most recent common ancestor around 1995, and further demonstrates that horizontal transfer of the mecA gene occurs at a rate of 2.1 plasmids per decade."
+  },
+  {
+    "question_id": "Q014",
+    "question": "How do RT-qPCR, cDNA Microarrays, and RNA-Seq compare in dynamic range, multiplexing capacity, and quantification method?",
+    "question_type": "incomplete_answer",
+    "reference_answer": "RT-qPCR uses PCR-based cDNA quantification with >6-decade dynamic range, single-molecule sensitivity, and low multiplexing (one gene per sample). Microarrays use analog fluorescence-based quantification with ~4-decade dynamic range, high genome-wide multiplexing, and typically no PCR. RNA-Seq uses digital quantification by counting reads with ~6-decade dynamic range, high genome-wide multiplexing, and end-point PCR detection.",
+    "retrieved_context": "RT-qPCR Microarray RNA-Seq\n• PCR-based \ncDNA \nquantification\n• >6-decade \ndynamic range\n• single \nmolecule \nsensitivity\n• low \nmultiplexing \n(one gene per \nsample)\n• typically does \nnot require \nPCR\n• high \nmultiplexing \n(genome-wide)\n• analog \nfluorescence-\nbased \nquantification\n• ~4-decade \ndynamic range\n• digital \nquantification \nby counting \nreads\n• ~6-decade \ndynamic range\n• high \nmultiplexing \n(genome-wide)\n• end-point PCR \ndetection",
+    "generated_answer": "RT-qPCR offers a >6-decade dynamic range with low multiplexing (one gene per sample), whereas RNA-Seq provides digital read-counting quantification across a ~6-decade dynamic range with genome-wide multiplexing."
+  },
+  {
+    "question_id": "Q015",
+    "question": "What specific Benjamini-Hochberg FDR threshold and DESeq2 log2 fold-change cutoff are required for differential gene expression analysis in the ICQB course?",
+    "question_type": "unanswerable",
+    "reference_answer": "The provided documents do not specify any required Benjamini-Hochberg FDR threshold or DESeq2 log2 fold-change cutoff for differential gene expression analysis.",
+    "retrieved_context": "Lecture 7: Introduction to Statistics \nOctober 22, 2024\nCorrecting for Multiple Tests\nSingle Tests \nP value gives the probability of a test being wrong. In a single test, done appropriately, a P \nvalue of .05 should result in only a 5% chance of a false positive. \nMultiple Tests \nIf running 20 tests, the odds that there will be no false positive are B(20,0.05) = 0.358, which \nmeans that you have a 0.642 or 64.2% chance of a false positive. One must be cautious \nwhen running multiple tests or testing multiple hypothesis to not arrive at a false conclusion. \nFalse Discovery Rate (FDR) \nThe false discovery rate is the number of false positives in all the rejected hypothesis. \nAdjustments for Multiple Tests \nStatistical adjustments such as a Benjamini-Hochberg procedure or a Bonferroni correction \ncan and should be used to account for multiple tests. \nThe Plausibility of the Hypothesis Matters \nA P value only summarizes the data assuming a speciﬁc null hypothesis, it cannot evaluate the \nunderlying truth of the matter, and can be quite misleading. If the underlying probability of the \neﬀect being true is only 50/50, a P value of .05 results in a 29% chance of a false positive!",
+    "generated_answer": "I cannot answer this question based on the provided documents. While Lecture 7 mentions that the Benjamini-Hochberg procedure and Bonferroni correction are used to adjust for multiple hypothesis testing and control the false discovery rate (FDR), none of the uploaded lecture slides specify a required FDR threshold or DESeq2 log2 fold-change cutoff."
+  }
+]

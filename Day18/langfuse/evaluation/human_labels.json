@@ -1,0 +1,92 @@
+[
+  {
+    "question_id": "Q001",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the value."
+  },
+  {
+    "question_id": "Q002",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved text and correctly mentions the value."
+  },
+  {
+    "question_id": "Q003",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the generator sequence."
+  },
+  {
+    "question_id": "Q004",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the differences."
+  },
+  {
+    "question_id": "Q005",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the value."
+  },
+  {
+    "question_id": "Q006",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the value."
+  },
+  {
+    "question_id": "Q007",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly defines the reason."
+  },
+  {
+    "question_id": "Q008",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the difference."
+  },
+  {
+    "question_id": "Q009",
+    "human_faithfulness_score": 4,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the problems."
+  },
+  {
+    "question_id": "Q010",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the reason."
+  },
+  {
+    "question_id": "Q011",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the definition."
+  },
+  {
+    "question_id": "Q012",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text and correctly mentions the difference."
+  },
+  {
+    "question_id": "Q013",
+    "human_faithfulness_score": 2,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is partially supported by the retrieved gene bank text but correctly mentions the value."
+  },
+  {
+    "question_id": "Q014",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 2,
+    "human_notes": "Answer is fully supported by the retrieved gene bank text but partially correct."
+  },
+  {
+    "question_id": "Q015",
+    "human_faithfulness_score": 5,
+    "human_correctness_score": 5,
+    "human_notes": "Answer is correctly abstained."
+  }
+]

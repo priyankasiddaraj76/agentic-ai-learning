@@ -1,0 +1,122 @@
+[
+    {
+        "question": "What ancient Greek analogue computer consisting of 37 meshed gears tracked a 19-year Metonic calendar and predicted solar eclipses?",
+        "draft_answer": "The Antikythera Mechanism",
+        "relevant_chunk_ids": [
+            "icqb_lecture1_bioinformatics_p16"
+        ],
+        "source": "icqb_lecture1_bioinformatics.pdf",
+        "page_numbers": [
+            16
+        ],
+        "question_type": "factual"
+    },
+    {
+        "question": "According to GenBank statistics, the number of bases in GenBank has doubled approximately every how many months since 1982?",
+        "draft_answer": "Approximately every 18 months",
+        "relevant_chunk_ids": [
+            "icqb_lecture1_bioinformatics_p06"
+        ],
+        "source": "icqb_lecture1_bioinformatics.pdf",
+        "page_numbers": [
+            6
+        ],
+        "question_type": "factual"
+    },
+    {
+        "question": "What does a first-order Markov chain represent, and how does a hidden Markov model differ from it regarding its states?",
+        "draft_answer": "A first-order Markov chain is a finite state automaton with transition probabilities based on its current state. A hidden Markov model is a Markov chain where only the output can be observed while its current state is hidden.",
+        "relevant_chunk_ids": [
+            "icqb_lecture1_bioinformatics_p30"
+        ],
+        "source": "icqb_lecture1_bioinformatics.pdf",
+        "page_numbers": [
+            30
+        ],
+        "question_type": "conceptual"
+    },
+    {
+        "question": "How are DNA bases represented in binary using 2 bits in computational modeling according to the lecture?",
+        "draft_answer": "G = 00, C = 11, A = 01, and T = 10",
+        "relevant_chunk_ids": [
+            "icqb_lecture1_bioinformatics_p27"
+        ],
+        "source": "icqb_lecture1_bioinformatics.pdf",
+        "page_numbers": [
+            27
+        ],
+        "question_type": "factual"
+    },
+    {
+        "question": "What Python command-line utility or package manager is recommended to automate installing packages from the Python Package Index (PyPI)?",
+        "draft_answer": "pip",
+        "relevant_chunk_ids": [
+            "icqb_lecture5_biopython_p12"
+        ],
+        "source": "icqb_lecture5_biopython.pdf",
+        "page_numbers": [
+            12
+        ],
+        "question_type": "factual"
+    },
+    {
+        "question": "What is the primary data structure in pandas, and what type of layout does it use?",
+        "draft_answer": "The primary data structure is a DataFrame, which is a two-dimensional column-oriented structure with row and column labels.",
+        "relevant_chunk_ids": [
+            "icqb_lecture5_biopython_p16"
+        ],
+        "source": "icqb_lecture5_biopython.pdf",
+        "page_numbers": [
+            16
+        ],
+        "question_type": "conceptual"
+    },
+    {
+        "question": "What statistical distribution expresses the probability of a given number of events occurring in a fixed interval if they occur at a known constant rate independently of time, and what distribution is it a limiting case of?",
+        "draft_answer": "The Poisson distribution, which is a limiting case of the binomial distribution.",
+        "relevant_chunk_ids": [
+            "icqb_lecture7_p10"
+        ],
+        "source": "icqb_lecture7.pdf",
+        "page_numbers": [
+            10
+        ],
+        "question_type": "multi-part"
+    },
+    {
+        "question": "What do richness and evenness measure in the context of alpha diversity for microbiome analyses?",
+        "draft_answer": "Richness measures the number of species present (such as via the Chao-index), while evenness measures the abundance of different species (such as via the Shannon index).",
+        "relevant_chunk_ids": [
+            "icqb_lecture8_acu_p72"
+        ],
+        "source": "icqb_lecture8_acu.pdf",
+        "page_numbers": [
+            72
+        ],
+        "question_type": "multi-part"
+    },
+    {
+        "question": "What are the two unique challenges encountered when performing RNA-Seq for expression profiling in prokaryotes like E. coli?",
+        "draft_answer": "Polycistronic messages and the lack of a poly(A) tail (making rRNA a problem).",
+        "relevant_chunk_ids": [
+            "icqb_lecture9_sims_p14"
+        ],
+        "source": "icqb_lecture9_sims.pdf",
+        "page_numbers": [
+            14
+        ],
+        "question_type": "factual"
+    },
+    {
+        "question": "What technique enables simultaneous single-cell RNA sequencing (scRNA-seq) and surface protein abundance measurements in individual cells using DNA-barcoded antibodies?",
+        "draft_answer": "Cellular Indexing of Transcriptomes and Epitopes (CITE-seq)",
+        "relevant_chunk_ids": [
+            "icqb_lecture9_sims_p30"
+        ],
+        "source": "icqb_lecture9_sims.pdf",
+        "page_numbers": [
+            30
+        ],
+        "question_type": "factual"
+    }
+]
