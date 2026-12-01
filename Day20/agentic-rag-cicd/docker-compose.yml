@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    container_name: day20-rag-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      HF_HOME: /models
+    volumes:
+      - hf_cache:/models
+      - ./data:/app/data:ro
+    restart: unless-stopped
+
+  eval:
+    build: .
+    container_name: day20-rag-eval
+    profiles: ["eval"]
+    env_file:
+      - .env
+    environment:
+      HF_HOME: /models
+    volumes:
+      - hf_cache:/models
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+    command: ["python", "-m", "eval.run_eval", "--dataset", "data/eval_dataset.json", "--output", "reports"]
+    depends_on:
+      - api
+
+volumes:
+  hf_cache:

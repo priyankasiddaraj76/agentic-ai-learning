@@ -1,0 +1,53 @@
+[
+  {
+    "question": "What is hybrid retrieval?",
+    "relevant_doc_ids": [
+      "doc_hybrid",
+      "doc_dense",
+      "doc_bm25"
+    ],
+    "reference_answer": "Hybrid retrieval combines dense semantic search and sparse keyword search such as BM25. Reciprocal Rank Fusion can combine their ranked results."
+  },
+  {
+    "question": "How does a cross encoder reranker work?",
+    "relevant_doc_ids": [
+      "doc_rerank"
+    ],
+    "reference_answer": "A cross encoder jointly processes the query and candidate document and scores their relevance, reranking a shortlist from an initial retriever."
+  },
+  {
+    "question": "Which metrics evaluate retrieval quality?",
+    "relevant_doc_ids": [
+      "doc_eval"
+    ],
+    "reference_answer": "Precision at K, recall at K, and mean reciprocal rank evaluate retrieval quality. Precision measures relevant retrieved results, recall measures relevant results found, and MRR rewards relevant results appearing near the top."
+  },
+  {
+    "question": "What is faithfulness in RAG?",
+    "relevant_doc_ids": [
+      "doc_faith"
+    ],
+    "reference_answer": "Faithfulness measures whether the generated answer is supported by the retrieved context."
+  },
+  {
+    "question": "How can CI prevent RAG quality regressions?",
+    "relevant_doc_ids": [
+      "doc_ci"
+    ],
+    "reference_answer": "A CI pull request quality gate runs evaluation and compares metrics with an accepted baseline, failing when regressions exceed configured tolerances."
+  },
+  {
+    "question": "What does Docker Compose do?",
+    "relevant_doc_ids": [
+      "doc_compose"
+    ],
+    "reference_answer": "Docker Compose defines and runs multi-container applications from a YAML configuration, including services, environment, networks, and volumes."
+  },
+  {
+    "question": "What do RAG guardrails check?",
+    "relevant_doc_ids": [
+      "doc_guard"
+    ],
+    "reference_answer": "RAG guardrails validate inputs and outputs, detecting threats such as prompt injection and sensitive information leakage."
+  }
+]

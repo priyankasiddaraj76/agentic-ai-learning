@@ -1,0 +1,38 @@
+[
+  {
+    "id": "doc_hybrid",
+    "text": "Hybrid retrieval combines dense semantic search with sparse keyword retrieval such as BM25. The two ranked lists can be combined using Reciprocal Rank Fusion (RRF)."
+  },
+  {
+    "id": "doc_dense",
+    "text": "Dense retrieval converts queries and documents into vector embeddings. Similarity between embeddings can retrieve semantically related passages even when exact words differ."
+  },
+  {
+    "id": "doc_bm25",
+    "text": "BM25 is a sparse lexical ranking algorithm. It scores documents using query-term frequency, inverse document frequency, and document length normalization."
+  },
+  {
+    "id": "doc_rerank",
+    "text": "A cross-encoder reranker jointly reads a query and candidate document and predicts a relevance score. It is commonly applied to a shortlist returned by first-stage retrieval."
+  },
+  {
+    "id": "doc_eval",
+    "text": "Retrieval evaluation uses precision at k, recall at k, and mean reciprocal rank. Precision measures relevant results among retrieved results; recall measures relevant results found among all relevant documents."
+  },
+  {
+    "id": "doc_faith",
+    "text": "Faithfulness measures whether generated answer claims are supported by retrieved context. Answer relevance measures whether the response addresses the user question. Correctness compares an answer with a reference answer."
+  },
+  {
+    "id": "doc_ci",
+    "text": "Continuous integration runs automated checks on code changes. A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances."
+  },
+  {
+    "id": "doc_compose",
+    "text": "Docker Compose defines and runs a multi-container application using a YAML configuration. Services can share networks, environment variables, and persistent volumes."
+  },
+  {
+    "id": "doc_guard",
+    "text": "RAG guardrails validate user inputs and model outputs. Input checks can detect prompt injection, while output checks can detect sensitive information or unsupported responses."
+  }
+]

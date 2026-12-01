@@ -1,0 +1,427 @@
+{
+  "dataset": "data/eval_dataset.json",
+  "num_examples": 7,
+  "k": 5,
+  "modes": {
+    "dense": {
+      "num_examples": 7,
+      "metrics": {
+        "precision_at_5": 0.2571,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.4704,
+        "answer_correctness": 0.5664
+      },
+      "examples": [
+        {
+          "question": "What is hybrid retrieval?",
+          "retrieved_ids": [
+            "doc_hybrid",
+            "doc_rerank",
+            "doc_dense",
+            "doc_eval",
+            "doc_bm25"
+          ],
+          "answer": "Hybrid retrieval combines dense semantic search with sparse keyword retrieval such as BM25. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.75,
+          "answer_correctness": 0.5116279069767442
+        },
+        {
+          "question": "How does a cross encoder reranker work?",
+          "retrieved_ids": [
+            "doc_rerank",
+            "doc_hybrid",
+            "doc_dense",
+            "doc_eval",
+            "doc_bm25"
+          ],
+          "answer": "A cross-encoder reranker jointly reads a query and candidate document and predicts a relevance score. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.46511627906976744
+        },
+        {
+          "question": "Which metrics evaluate retrieval quality?",
+          "retrieved_ids": [
+            "doc_eval",
+            "doc_rerank",
+            "doc_faith",
+            "doc_dense",
+            "doc_hybrid"
+          ],
+          "answer": "Retrieval evaluation uses precision at k, recall at k, and mean reciprocal rank. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.2,
+          "answer_correctness": 0.4090909090909091
+        },
+        {
+          "question": "What is faithfulness in RAG?",
+          "retrieved_ids": [
+            "doc_faith",
+            "doc_guard",
+            "doc_ci",
+            "doc_compose",
+            "doc_dense"
+          ],
+          "answer": "Faithfulness measures whether generated answer claims are supported by retrieved context. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.6
+        },
+        {
+          "question": "How can CI prevent RAG quality regressions?",
+          "retrieved_ids": [
+            "doc_ci",
+            "doc_guard",
+            "doc_faith",
+            "doc_rerank",
+            "doc_eval"
+          ],
+          "answer": "A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.6666666666666666
+        },
+        {
+          "question": "What does Docker Compose do?",
+          "retrieved_ids": [
+            "doc_compose",
+            "doc_dense",
+            "doc_faith",
+            "doc_rerank",
+            "doc_hybrid"
+          ],
+          "answer": "Docker Compose defines and runs a multi-container application using a YAML configuration. Services can share networks, environment variables, and persistent volumes.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.7567567567567567
+        },
+        {
+          "question": "What do RAG guardrails check?",
+          "retrieved_ids": [
+            "doc_guard",
+            "doc_ci",
+            "doc_faith",
+            "doc_eval",
+            "doc_dense"
+          ],
+          "answer": "RAG guardrails validate user inputs and model outputs. Input checks can detect prompt injection, while output checks can detect sensitive information or unsupported responses.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.5555555555555556
+        }
+      ],
+      "delta_vs_dense": {
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0,
+        "answer_correctness": 0.0
+      }
+    },
+    "hybrid": {
+      "num_examples": 7,
+      "metrics": {
+        "precision_at_5": 0.2571,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5276,
+        "answer_correctness": 0.564
+      },
+      "examples": [
+        {
+          "question": "What is hybrid retrieval?",
+          "retrieved_ids": [
+            "doc_hybrid",
+            "doc_rerank",
+            "doc_dense",
+            "doc_bm25",
+            "doc_eval"
+          ],
+          "answer": "Hybrid retrieval combines dense semantic search with sparse keyword retrieval such as BM25. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.6,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.75,
+          "answer_correctness": 0.5116279069767442
+        },
+        {
+          "question": "How does a cross encoder reranker work?",
+          "retrieved_ids": [
+            "doc_rerank",
+            "doc_hybrid",
+            "doc_bm25",
+            "doc_dense",
+            "doc_compose"
+          ],
+          "answer": "A cross-encoder reranker jointly reads a query and candidate document and predicts a relevance score. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.46511627906976744
+        },
+        {
+          "question": "Which metrics evaluate retrieval quality?",
+          "retrieved_ids": [
+            "doc_eval",
+            "doc_rerank",
+            "doc_hybrid",
+            "doc_dense",
+            "doc_ci"
+          ],
+          "answer": "A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances. Retrieval evaluation uses precision at k, recall at k, and mean reciprocal rank.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.6,
+          "answer_correctness": 0.39215686274509803
+        },
+        {
+          "question": "What is faithfulness in RAG?",
+          "retrieved_ids": [
+            "doc_faith",
+            "doc_guard",
+            "doc_ci",
+            "doc_rerank",
+            "doc_dense"
+          ],
+          "answer": "Faithfulness measures whether generated answer claims are supported by retrieved context. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.6
+        },
+        {
+          "question": "How can CI prevent RAG quality regressions?",
+          "retrieved_ids": [
+            "doc_ci",
+            "doc_guard",
+            "doc_dense",
+            "doc_rerank",
+            "doc_faith"
+          ],
+          "answer": "A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.6666666666666666
+        },
+        {
+          "question": "What does Docker Compose do?",
+          "retrieved_ids": [
+            "doc_compose",
+            "doc_dense",
+            "doc_hybrid",
+            "doc_rerank",
+            "doc_faith"
+          ],
+          "answer": "Docker Compose defines and runs a multi-container application using a YAML configuration. Services can share networks, environment variables, and persistent volumes.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.7567567567567567
+        },
+        {
+          "question": "What do RAG guardrails check?",
+          "retrieved_ids": [
+            "doc_guard",
+            "doc_dense",
+            "doc_hybrid",
+            "doc_ci",
+            "doc_faith"
+          ],
+          "answer": "RAG guardrails validate user inputs and model outputs. Input checks can detect prompt injection, while output checks can detect sensitive information or unsupported responses.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.5555555555555556
+        }
+      ],
+      "delta_vs_dense": {
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0572,
+        "answer_correctness": -0.0024
+      }
+    },
+    "hybrid_rerank": {
+      "num_examples": 7,
+      "metrics": {
+        "precision_at_5": 0.2286,
+        "recall_at_5": 0.9524,
+        "mrr": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.5276,
+        "answer_correctness": 0.564
+      },
+      "examples": [
+        {
+          "question": "What is hybrid retrieval?",
+          "retrieved_ids": [
+            "doc_hybrid",
+            "doc_dense",
+            "doc_rerank",
+            "doc_eval",
+            "doc_faith"
+          ],
+          "answer": "Hybrid retrieval combines dense semantic search with sparse keyword retrieval such as BM25. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.4,
+          "recall_at_5": 0.6666666666666666,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.75,
+          "answer_correctness": 0.5116279069767442
+        },
+        {
+          "question": "How does a cross encoder reranker work?",
+          "retrieved_ids": [
+            "doc_rerank",
+            "doc_ci",
+            "doc_dense",
+            "doc_compose",
+            "doc_hybrid"
+          ],
+          "answer": "A cross-encoder reranker jointly reads a query and candidate document and predicts a relevance score. It is commonly applied to a shortlist returned by first-stage retrieval.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.46511627906976744
+        },
+        {
+          "question": "Which metrics evaluate retrieval quality?",
+          "retrieved_ids": [
+            "doc_eval",
+            "doc_ci",
+            "doc_dense",
+            "doc_hybrid",
+            "doc_rerank"
+          ],
+          "answer": "A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances. Retrieval evaluation uses precision at k, recall at k, and mean reciprocal rank.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.6,
+          "answer_correctness": 0.39215686274509803
+        },
+        {
+          "question": "What is faithfulness in RAG?",
+          "retrieved_ids": [
+            "doc_faith",
+            "doc_guard",
+            "doc_eval",
+            "doc_bm25",
+            "doc_rerank"
+          ],
+          "answer": "Faithfulness measures whether generated answer claims are supported by retrieved context. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.6
+        },
+        {
+          "question": "How can CI prevent RAG quality regressions?",
+          "retrieved_ids": [
+            "doc_ci",
+            "doc_guard",
+            "doc_rerank",
+            "doc_dense",
+            "doc_eval"
+          ],
+          "answer": "A pull request quality gate can compare evaluation metrics against an accepted baseline and fail when regressions exceed configured tolerances. RAG guardrails validate user inputs and model outputs.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.5714285714285714,
+          "answer_correctness": 0.6666666666666666
+        },
+        {
+          "question": "What does Docker Compose do?",
+          "retrieved_ids": [
+            "doc_compose",
+            "doc_rerank",
+            "doc_dense",
+            "doc_ci",
+            "doc_guard"
+          ],
+          "answer": "Docker Compose defines and runs a multi-container application using a YAML configuration. Services can share networks, environment variables, and persistent volumes.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.7567567567567567
+        },
+        {
+          "question": "What do RAG guardrails check?",
+          "retrieved_ids": [
+            "doc_guard",
+            "doc_ci",
+            "doc_rerank",
+            "doc_eval",
+            "doc_bm25"
+          ],
+          "answer": "RAG guardrails validate user inputs and model outputs. Input checks can detect prompt injection, while output checks can detect sensitive information or unsupported responses.",
+          "precision_at_5": 0.2,
+          "recall_at_5": 1.0,
+          "mrr": 1.0,
+          "faithfulness": 1.0,
+          "answer_relevance": 0.4,
+          "answer_correctness": 0.5555555555555556
+        }
+      ],
+      "delta_vs_dense": {
+        "precision_at_5": -0.0285,
+        "recall_at_5": -0.0476,
+        "mrr": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevance": 0.0572,
+        "answer_correctness": -0.0024
+      }
+    }
+  }
+}
