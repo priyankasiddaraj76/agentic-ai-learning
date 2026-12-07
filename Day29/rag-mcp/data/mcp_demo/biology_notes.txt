@@ -1,0 +1,7 @@
+Computational Biology Notes
+
+1. DNA contains genetic information.
+2. Genes are functional regions of DNA.
+3. GC content is the percentage of bases that are G or C.
+4. FASTQ files store sequencing reads and quality scores.
+5. Quality control checks sequencing data before downstream analysis.
