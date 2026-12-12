@@ -1,0 +1,569 @@
+
+# src/p2_agents.py
+
+import asyncio
+import os
+
+from typing import Literal
+
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
+from src.policy_lookup import PolicyLookupService
+
+
+load_dotenv()
+
+
+# ==========================================================
+# PYDANTIC OUTPUT SCHEMAS
+# ==========================================================
+
+class TriageOutput(BaseModel):
+    """Structured output from the Triage agent."""
+
+    category: str = Field(
+        description="Identified computational biology exception category."
+    )
+
+    severity: Literal[
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL",
+    ]
+
+    summary: str
+
+    rationale: str
+
+    requires_investigation: bool
+
+
+class InvestigationOutput(BaseModel):
+    """Structured output from the Investigator agent."""
+
+    findings: str
+
+    possible_causes: list[str]
+
+    recommended_checks: list[str]
+
+    evidence_sufficiency: Literal[
+        "SUFFICIENT",
+        "PARTIAL",
+        "INSUFFICIENT",
+    ]
+
+    limitations: list[str]
+
+
+class ResolutionProposal(BaseModel):
+    """Structured output from the Resolver agent."""
+
+    action: Literal[
+        "place_hold",
+        "request_documents",
+        "close_exception",
+        "no_action",
+    ]
+
+    reason: str
+
+    document_names: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Documents to request when action is request_documents."
+        ),
+    )
+
+
+# ==========================================================
+# SHARED MODEL FACTORY
+# ==========================================================
+
+def create_model():
+    """Create the configured Gemini model."""
+
+    api_key = os.getenv("GOOGLE_API_KEY")
+
+    if not api_key:
+        raise ValueError(
+            "GOOGLE_API_KEY is missing from .env"
+        )
+
+    return ChatGoogleGenerativeAI(
+        model=os.getenv(
+            "GEMINI_MODEL",
+            "gemini-2.5-flash",
+        ),
+        temperature=0,
+    )
+
+
+# ==========================================================
+# 1. SUPERVISOR AGENT
+# ==========================================================
+
+class SupervisorAgent:
+    """
+    Controls the P2 workflow.
+
+    Routing is deliberately deterministic so that mandatory
+    workflow stages cannot be skipped by an LLM.
+    """
+
+    def choose_next(self, state: dict) -> tuple[str, str]:
+
+        # Stage 1: Triage
+        if not state.get("triage_result"):
+            return (
+                "triage",
+                "Triage has not been completed.",
+            )
+
+        # Stage 2: Investigation
+        if not state.get("investigation_result"):
+            return (
+                "investigator",
+                "Exception requires evidence-based investigation.",
+            )
+
+        # Stage 3: Resolution proposal
+        if not state.get("resolver_proposal"):
+            return (
+                "resolver",
+                "Resolver has not proposed an action.",
+            )
+
+        proposal = state["resolver_proposal"]
+
+        action = proposal["action"]
+
+        # No database write is required.
+        if action == "no_action":
+            return (
+                "finalize",
+                "Resolver proposed no database action.",
+            )
+
+        decision = state.get("review_decision")
+
+        # Human approval was granted.
+        if decision == "approve":
+            return (
+                "execute_action",
+                "Human approved the proposed action.",
+            )
+
+        # Human rejected the action.
+        if decision == "reject":
+            return (
+                "finalize",
+                "Human rejected the proposed action.",
+            )
+
+        # Human requested changes.
+        if decision == "request_changes":
+
+            if state.get("review_count", 0) <= 2:
+                return (
+                    "resolver",
+                    "Human requested a revised proposal.",
+                )
+
+            return (
+                "finalize",
+                "Maximum revision attempts reached.",
+            )
+
+        # The action has already been executed.
+        if state.get("action_result"):
+            return (
+                "finalize",
+                "Action execution completed.",
+            )
+
+        # Prepare the dry-run preview before approval.
+        if not state.get("action_preview"):
+            return (
+                "prepare_approval",
+                "A write action requires human approval.",
+            )
+
+        return (
+            "approval",
+            "Waiting for human approval.",
+        )
+
+
+# ==========================================================
+# 2. TRIAGE AGENT
+# ==========================================================
+
+class TriageAgent:
+    """
+    Classifies computational-biology exceptions.
+    """
+
+    def __init__(self):
+
+        self.model = create_model()
+
+        self.structured_model = (
+            self.model.with_structured_output(
+                TriageOutput
+            )
+        )
+
+    async def run(self, state: dict) -> dict:
+
+        prompt = f"""
+You are the Triage agent in a computational biology
+exception-management system.
+
+Classify the exception and assess its severity.
+
+Possible exception categories include:
+
+- FASTQ_CORRUPT
+- CHECKSUM_MISMATCH
+- LOW_READ_QUALITY
+- LOW_ALIGNMENT_RATE
+- SAMPLE_METADATA_MISMATCH
+- CONTAMINATION_FLAG
+- REFERENCE_MISMATCH
+- LOW_COVERAGE
+- DUPLICATE_SAMPLE
+- MISSING_METADATA
+- PIPELINE_TIMEOUT
+- VARIANT_CALLING_FAILURE
+
+Severity definitions:
+
+LOW:
+Minor issue with limited impact.
+
+MEDIUM:
+Issue requiring investigation but not immediate containment.
+
+HIGH:
+Significant risk to downstream analysis or data quality.
+
+CRITICAL:
+Potentially serious data integrity or scientific validity risk.
+
+Do not invent observations.
+
+EXCEPTION ID:
+{state["exception_id"]}
+
+EXCEPTION TYPE:
+{state["exception_type"]}
+
+CURRENT STATUS:
+{state.get("current_status", "UNKNOWN")}
+
+OBSERVATIONS:
+{state["observations"]}
+
+Return:
+- category
+- severity
+- summary
+- rationale
+- requires_investigation
+"""
+
+        result = await self.structured_model.ainvoke(
+            prompt
+        )
+
+        return {
+            "triage_result": result.model_dump()
+        }
+
+
+# ==========================================================
+# 3. INVESTIGATOR AGENT
+# ==========================================================
+
+class InvestigatorAgent:
+    """
+    Investigates the exception using the existing P1
+    policy/reference lookup service.
+    """
+
+    def __init__(self):
+
+        self.model = create_model()
+
+        self.structured_model = (
+            self.model.with_structured_output(
+                InvestigationOutput
+            )
+        )
+
+        # Reuse Day 33 P1 implementation.
+        self.policy_lookup = PolicyLookupService(
+            default_top_k=5
+        )
+
+    async def run(self, state: dict) -> dict:
+
+        triage = state["triage_result"]
+
+        query = f"""
+Investigate the computational biology exception.
+
+Exception type: {state["exception_type"]}
+
+Exception observations:
+{state["observations"]}
+
+Triage severity:
+{triage["severity"]}
+
+Triage rationale:
+{triage["rationale"]}
+
+Find relevant reference information about the exception,
+its possible causes, and the checks needed to investigate it.
+"""
+
+        # Existing retrieval pipeline is synchronous.
+        # Run it in a worker thread.
+        lookup_result = await asyncio.to_thread(
+            self.policy_lookup.lookup,
+            query,
+            5,
+        )
+
+        evidence = lookup_result.get(
+            "evidence",
+            [],
+        )
+
+        if not evidence:
+
+            return {
+                "policy_lookup": lookup_result,
+                "investigation_result": {
+                    "findings": (
+                        "No supporting evidence was found "
+                        "in the available P1 corpus."
+                    ),
+                    "possible_causes": [],
+                    "recommended_checks": [
+                        "Obtain relevant approved laboratory SOPs.",
+                        "Review the original exception observations.",
+                    ],
+                    "evidence_sufficiency": "INSUFFICIENT",
+                    "limitations": [
+                        "No matching P1 evidence was retrieved."
+                    ],
+                },
+            }
+
+        evidence_context = "\n\n".join(
+            (
+                f"SOURCE: {item.get('source')}\n"
+                f"PAGE: {item.get('page')}\n"
+                f"CHUNK ID: {item.get('chunk_id')}\n"
+                f"CONTENT:\n{item.get('content')}"
+            )
+            for item in evidence
+        )
+
+        prompt = f"""
+You are the Investigator agent.
+
+Investigate the exception using ONLY the supplied evidence
+and the exception observations.
+
+Do not invent:
+- policy requirements
+- laboratory thresholds
+- document contents
+- citations
+- experimental results
+
+Clearly distinguish documented evidence from hypotheses.
+
+EXCEPTION:
+{state["exception_id"]}
+
+TYPE:
+{state["exception_type"]}
+
+OBSERVATIONS:
+{state["observations"]}
+
+TRIAGE:
+{triage}
+
+RETRIEVED P1 EVIDENCE:
+{evidence_context}
+
+Provide:
+- findings
+- possible_causes
+- recommended_checks
+- evidence_sufficiency
+- limitations
+
+If the documents do not establish a conclusion, say so.
+Do not create citations. The application will attach the
+actual citations returned by P1.
+"""
+
+        result = await self.structured_model.ainvoke(
+            prompt
+        )
+
+        investigation = result.model_dump()
+
+        return {
+            "policy_lookup": lookup_result,
+            "investigation_result": investigation,
+        }
+
+
+# ==========================================================
+# 4. RESOLVER AGENT
+# ==========================================================
+
+class ResolverAgent:
+    """
+    Proposes a resolution action.
+
+    It does not execute database writes.
+    """
+
+    def __init__(self):
+
+        self.model = create_model()
+
+        self.structured_model = (
+            self.model.with_structured_output(
+                ResolutionProposal
+            )
+        )
+
+    async def run(self, state: dict) -> dict:
+
+        triage = state["triage_result"]
+
+        investigation = state["investigation_result"]
+
+        review_feedback = state.get(
+            "review_feedback",
+            "",
+        )
+
+        prompt = f"""
+You are the Resolver agent in a computational biology
+exception-management system.
+
+Your job is ONLY to propose an action.
+
+You are NOT allowed to execute database changes.
+
+Available actions:
+
+1. place_hold
+   Place an exception on hold.
+
+2. request_documents
+   Request missing supporting documents.
+
+3. close_exception
+   Close an exception only if the database status is RESOLVED
+   and the investigation supports closure.
+
+4. no_action
+   Do not modify the database.
+
+Important safety rules:
+
+- Never propose closure if current status is not RESOLVED.
+- Never propose closure when evidence is insufficient.
+- For unresolved high-risk issues, consider place_hold.
+- If supporting information is missing, consider request_documents.
+- Do not invent completed work or database status.
+- If a previous proposal was rejected or needs revision,
+  consider the reviewer's feedback.
+
+EXCEPTION:
+{state["exception_id"]}
+
+TYPE:
+{state["exception_type"]}
+
+CURRENT STATUS:
+{state.get("current_status", "UNKNOWN")}
+
+OBSERVATIONS:
+{state["observations"]}
+
+TRIAGE:
+{triage}
+
+INVESTIGATION:
+{investigation}
+
+REVIEWER FEEDBACK:
+{review_feedback}
+
+Return:
+- action
+- reason
+- document_names
+"""
+
+        result = await self.structured_model.ainvoke(
+            prompt
+        )
+
+        proposal = result.model_dump()
+
+        # Application-level validation.
+        # Never trust the LLM alone to enforce business rules.
+        if (
+            proposal["action"] == "close_exception"
+            and state.get("current_status", "").upper()
+            != "RESOLVED"
+        ):
+            proposal = {
+                "action": "no_action",
+                "reason": (
+                    "Closure is not permitted because the "
+                    "current exception status is not RESOLVED."
+                ),
+                "document_names": [],
+            }
+
+        if (
+            proposal["action"] == "close_exception"
+            and investigation["evidence_sufficiency"]
+            == "INSUFFICIENT"
+        ):
+            proposal = {
+                "action": "no_action",
+                "reason": (
+                    "Closure is not permitted because "
+                    "investigation evidence is insufficient."
+                ),
+                "document_names": [],
+            }
+
+        return {
+            "resolver_proposal": proposal,
+
+            # Clear old approval data when a proposal is revised.
+            "review_decision": None,
+            "action_preview": {},
+            "action_args": {},
+        }

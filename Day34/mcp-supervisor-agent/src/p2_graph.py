@@ -1,0 +1,675 @@
+
+# src/p2_graph.py
+
+from langgraph.graph import StateGraph, START, END
+from langgraph.types import interrupt
+
+from src.p2_state import P2State
+
+from src.p2_agents import (
+    SupervisorAgent,
+    TriageAgent,
+    InvestigatorAgent,
+    ResolverAgent,
+)
+
+from src.p2_action_client import (
+    MCPActionClient,
+    build_action_arguments,
+)
+
+
+class P2Workflow:
+    """
+    Complete P2 computational-biology exception workflow.
+
+    Flow:
+        Supervisor
+            -> Triage
+            -> Supervisor
+            -> Investigator
+            -> Supervisor
+            -> Resolver
+            -> Supervisor
+            -> Approval
+            -> Execute action
+            -> Finalize
+    """
+
+    def __init__(
+        self,
+        checkpointer,
+        triage_agent=None,
+        investigator_agent=None,
+        resolver_agent=None,
+        action_client=None,
+    ):
+
+        self.checkpointer = checkpointer
+
+        self.supervisor = SupervisorAgent()
+
+        self.triage_agent = (
+            triage_agent or TriageAgent()
+        )
+
+        self.investigator_agent = (
+            investigator_agent or InvestigatorAgent()
+        )
+
+        self.resolver_agent = (
+            resolver_agent or ResolverAgent()
+        )
+
+        self.action_client = (
+            action_client or MCPActionClient()
+        )
+
+    # ======================================================
+    # SUPERVISOR NODE
+    # ======================================================
+
+    async def supervisor_node(
+        self,
+        state: P2State,
+    ) -> dict:
+
+        next_step, reason = (
+            self.supervisor.choose_next(state)
+        )
+
+        print(
+            f"\n[SUPERVISOR] Next agent: {next_step}"
+        )
+
+        print(
+            f"[SUPERVISOR] Reason: {reason}"
+        )
+
+        return {
+            "next_step": next_step,
+            "route_reason": reason,
+        }
+
+    # ======================================================
+    # TRIAGE NODE
+    # ======================================================
+
+    async def triage_node(
+        self,
+        state: P2State,
+    ) -> dict:
+
+        print("\n[TRIAGE] Classifying exception...")
+
+        return await self.triage_agent.run(state)
+
+    # ======================================================
+    # INVESTIGATOR NODE
+    # ======================================================
+
+    async def investigator_node(
+        self,
+        state: P2State,
+    ) -> dict:
+
+        print("\n[INVESTIGATOR] Retrieving P1 evidence...")
+
+        return await self.investigator_agent.run(state)
+
+    # ======================================================
+    # RESOLVER NODE
+    # ======================================================
+
+    async def resolver_node(
+        self,
+        state: P2State,
+    ) -> dict:
+
+        print("\n[RESOLVER] Preparing resolution proposal...")
+
+        return await self.resolver_agent.run(state)
+
+    # ======================================================
+    # PREPARE APPROVAL NODE
+    # ======================================================
+
+    async def prepare_approval_node(
+        self,
+        state: P2State,
+    ) -> dict:
+        """
+        Run the MCP tool in dry-run mode.
+
+        This must not modify the database.
+        The actual write happens only after approval.
+        """
+
+        proposal = state["resolver_proposal"]
+
+        action_name = proposal["action"]
+
+        if action_name == "no_action":
+            raise ValueError(
+                "no_action does not require approval."
+            )
+
+        thread_id = state["thread_id"]
+
+        # Build arguments for actual execution.
+        action_args = build_action_arguments(
+            exception_id=state["exception_id"],
+            proposal=proposal,
+            thread_id=thread_id,
+            dry_run=False,
+        )
+
+        # Preview using dry_run=True.
+        preview_args = {
+            **action_args,
+            "dry_run": True,
+        }
+
+        print(
+            "\n[APPROVAL] Preparing dry-run preview..."
+        )
+
+        preview = await self.action_client.call_tool(
+            action_name,
+            preview_args,
+        )
+
+        print(
+            "[APPROVAL] Dry-run completed."
+        )
+
+        return {
+            "action_args": action_args,
+            "action_preview": preview,
+        }
+
+    # ======================================================
+    # HUMAN APPROVAL NODE
+    # ======================================================
+
+    async def approval_node(
+        self,
+        state: P2State,
+    ) -> dict:
+        """
+        Pause for a human decision.
+
+        IMPORTANT:
+        No database write is performed in this node
+        before or during interrupt().
+        """
+
+        proposal = state["resolver_proposal"]
+
+        preview_arguments = {
+            **state["action_args"],
+            "dry_run": True,
+        }
+
+        approval_payload = {
+            "type": "write_action_approval",
+
+            "exception_id": state["exception_id"],
+
+            "exception_type": state["exception_type"],
+
+            "current_status": state.get(
+                "current_status",
+                "UNKNOWN",
+            ),
+
+            "proposed_action": proposal,
+
+            "dry_run_preview": state.get(
+                "action_preview",
+                {},
+            ),
+
+            "arguments": preview_arguments,
+
+            "message": (
+                "Review the proposed database action. "
+                "The actual write will occur only if approved."
+            ),
+
+            "allowed_decisions": [
+                "approve",
+                "reject",
+                "request_changes",
+            ],
+        }
+
+        print(
+            "\n[HUMAN APPROVAL] Workflow paused."
+        )
+
+        # LangGraph pauses here and persists the graph state.
+        # On resume, this call returns the reviewer's response.
+        human_decision = interrupt(
+            approval_payload
+        )
+
+        if not isinstance(human_decision, dict):
+            raise ValueError(
+                "Human decision must be a dictionary."
+            )
+
+        decision = human_decision.get(
+            "decision"
+        )
+
+        reviewer_id = human_decision.get(
+            "reviewer_id"
+        )
+
+        comment = human_decision.get(
+            "comment",
+            "",
+        )
+
+        if decision not in {
+            "approve",
+            "reject",
+            "request_changes",
+        }:
+
+            raise ValueError(
+                "Invalid human decision."
+            )
+
+        if not reviewer_id or not str(reviewer_id).strip():
+
+            raise ValueError(
+                "Reviewer ID is required."
+            )
+
+        review_count = (
+            state.get("review_count", 0) + 1
+        )
+
+        print(
+            f"\n[HUMAN APPROVAL] Decision: {decision}"
+        )
+
+        return {
+            "human_review": {
+                "reviewer_id": reviewer_id,
+                "decision": decision,
+                "comment": comment,
+            },
+
+            "review_decision": decision,
+
+            "review_feedback": comment,
+
+            "review_count": review_count,
+        }
+
+    # ======================================================
+    # EXECUTE ACTION NODE
+    # ======================================================
+
+    async def execute_action_node(
+        self,
+        state: P2State,
+    ) -> dict:
+        """
+        Execute the actual MCP write action.
+
+        This node can only be reached after approval.
+        """
+
+        if state.get("review_decision") != "approve":
+
+            raise PermissionError(
+                "Cannot execute without human approval."
+            )
+
+        human_review = state.get(
+            "human_review",
+            {},
+        )
+
+        if not human_review.get("reviewer_id"):
+
+            raise PermissionError(
+                "Approved reviewer identity is missing."
+            )
+
+        proposal = state["resolver_proposal"]
+
+        action_name = proposal["action"]
+
+        action_args = {
+            **state["action_args"],
+            "dry_run": False,
+        }
+
+        print(
+            f"\n[EXECUTOR] Executing approved action: "
+            f"{action_name}"
+        )
+
+        result = await self.action_client.call_tool(
+            action_name,
+            action_args,
+        )
+
+        print(
+            "[EXECUTOR] MCP action completed."
+        )
+
+        return {
+            "action_result": result,
+        }
+
+    # ======================================================
+    # FINALIZE NODE
+    # ======================================================
+
+    async def finalize_node(
+        self,
+        state: P2State,
+    ) -> dict:
+        """
+        Create the final exception investigation report.
+        """
+
+        triage = state.get(
+            "triage_result",
+            {},
+        )
+
+        investigation = state.get(
+            "investigation_result",
+            {},
+        )
+
+        proposal = state.get(
+            "resolver_proposal",
+            {},
+        )
+
+        lookup = state.get(
+            "policy_lookup",
+            {},
+        )
+
+        citations = lookup.get(
+            "citations",
+            [],
+        )
+
+        action_result = state.get(
+            "action_result"
+        )
+
+        review = state.get(
+            "human_review",
+            {},
+        )
+
+        if action_result:
+            execution_status = (
+                "Action executed. See MCP result below."
+            )
+
+        elif state.get("review_decision") == "reject":
+            execution_status = (
+                "Human rejected the proposed action. "
+                "No database write was executed."
+            )
+
+        elif proposal.get("action") == "no_action":
+            execution_status = (
+                "No database write was proposed."
+            )
+
+        else:
+            execution_status = (
+                "No database write was executed."
+            )
+
+        citation_text = (
+            "\n".join(
+                f"- {citation}"
+                for citation in citations
+            )
+            if citations
+            else "- No P1 citations were retrieved."
+        )
+
+        report = f"""
+====================================================
+P2 COMPUTATIONAL BIOLOGY EXCEPTION REPORT
+====================================================
+
+EXCEPTION
+
+Exception ID: {state["exception_id"]}
+Exception Type: {state["exception_type"]}
+Current Status: {state.get("current_status", "UNKNOWN")}
+
+----------------------------------------------------
+1. TRIAGE
+----------------------------------------------------
+
+Category: {triage.get("category")}
+Severity: {triage.get("severity")}
+
+Summary:
+{triage.get("summary")}
+
+Rationale:
+{triage.get("rationale")}
+
+----------------------------------------------------
+2. INVESTIGATION
+----------------------------------------------------
+
+Findings:
+{investigation.get("findings")}
+
+Possible Causes:
+{investigation.get("possible_causes")}
+
+Recommended Checks:
+{investigation.get("recommended_checks")}
+
+Evidence Sufficiency:
+{investigation.get("evidence_sufficiency")}
+
+Limitations:
+{investigation.get("limitations")}
+
+----------------------------------------------------
+3. P1 REFERENCES
+----------------------------------------------------
+
+{citation_text}
+
+----------------------------------------------------
+4. RESOLUTION PROPOSAL
+----------------------------------------------------
+
+Proposed Action:
+{proposal.get("action")}
+
+Reason:
+{proposal.get("reason")}
+
+----------------------------------------------------
+5. HUMAN REVIEW
+----------------------------------------------------
+
+Reviewer:
+{review.get("reviewer_id", "Not reviewed")}
+
+Decision:
+{review.get("decision", "Not required")}
+
+Comment:
+{review.get("comment", "")}
+
+----------------------------------------------------
+6. EXECUTION
+----------------------------------------------------
+
+{execution_status}
+
+MCP Result:
+{action_result}
+
+====================================================
+END OF REPORT
+====================================================
+"""
+
+        print(report)
+
+        return {
+            "final_report": report,
+        }
+
+    # ======================================================
+    # BUILD GRAPH
+    # ======================================================
+
+    def build(self):
+
+        builder = StateGraph(P2State)
+
+        # Register nodes.
+        builder.add_node(
+            "supervisor",
+            self.supervisor_node,
+        )
+
+        builder.add_node(
+            "triage",
+            self.triage_node,
+        )
+
+        builder.add_node(
+            "investigator",
+            self.investigator_node,
+        )
+
+        builder.add_node(
+            "resolver",
+            self.resolver_node,
+        )
+
+        builder.add_node(
+            "prepare_approval",
+            self.prepare_approval_node,
+        )
+
+        builder.add_node(
+            "approval",
+            self.approval_node,
+        )
+
+        builder.add_node(
+            "execute_action",
+            self.execute_action_node,
+        )
+
+        builder.add_node(
+            "finalize",
+            self.finalize_node,
+        )
+
+        # Start with the Supervisor.
+        builder.add_edge(
+            START,
+            "supervisor",
+        )
+
+        # Supervisor decides which node runs next.
+        builder.add_conditional_edges(
+            "supervisor",
+
+            lambda state: state["next_step"],
+
+            {
+                "triage": "triage",
+                "investigator": "investigator",
+                "resolver": "resolver",
+                "prepare_approval": "prepare_approval",
+                "approval": "approval",
+                "execute_action": "execute_action",
+                "finalize": "finalize",
+            },
+        )
+
+        # Specialists return control to the Supervisor.
+        builder.add_edge(
+            "triage",
+            "supervisor",
+        )
+
+        builder.add_edge(
+            "investigator",
+            "supervisor",
+        )
+
+        builder.add_edge(
+            "resolver",
+            "supervisor",
+        )
+
+        # Dry-run preview must happen before approval.
+        builder.add_edge(
+            "prepare_approval",
+            "approval",
+        )
+
+        # After the reviewer responds, the Supervisor decides
+        # whether to execute, reject, or request a revision.
+        builder.add_edge(
+            "approval",
+            "supervisor",
+        )
+
+        # Execute only after approval.
+        builder.add_edge(
+            "execute_action",
+            "finalize",
+        )
+
+        builder.add_edge(
+            "finalize",
+            END,
+        )
+
+        return builder.compile(
+            checkpointer=self.checkpointer
+        )
+
+
+# ==========================================================
+# PUBLIC GRAPH FACTORY
+# ==========================================================
+
+def build_p2_graph(
+    checkpointer,
+    **kwargs,
+):
+    """
+    Build the P2 graph.
+
+    kwargs allow fake agents and clients to be injected in tests.
+    """
+
+    workflow = P2Workflow(
+        checkpointer=checkpointer,
+        **kwargs,
+    )
+
+    return workflow.build()

@@ -1,0 +1,303 @@
+
+# tests/test_p2_graph.py
+
+import unittest
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+
+from src.p2_graph import P2Workflow
+
+
+# ==========================================================
+# FAKE AGENTS
+# ==========================================================
+
+class FakeTriageAgent:
+
+    async def run(self, state):
+
+        return {
+            "triage_result": {
+                "category": "LOW_READ_QUALITY",
+                "severity": "HIGH",
+                "summary": "Low read quality detected.",
+                "rationale": "Quality issue requires investigation.",
+                "requires_investigation": True,
+            }
+        }
+
+
+class FakeInvestigatorAgent:
+
+    async def run(self, state):
+
+        return {
+            "policy_lookup": {
+                "status": "success",
+                "citations": [
+                    "genomics.pdf, p. 12, chunk_id: 101"
+                ],
+            },
+
+            "investigation_result": {
+                "findings": (
+                    "Retrieved reference evidence about "
+                    "read quality assessment."
+                ),
+                "possible_causes": [
+                    "Poor read quality",
+                ],
+                "recommended_checks": [
+                    "Review FASTQ quality metrics.",
+                ],
+                "evidence_sufficiency": "SUFFICIENT",
+                "limitations": [],
+            },
+        }
+
+
+class FakeResolverAgent:
+
+    def __init__(self, action="place_hold"):
+
+        self.action = action
+
+    async def run(self, state):
+
+        return {
+            "resolver_proposal": {
+                "action": self.action,
+                "reason": "Exception requires containment.",
+                "document_names": [],
+            },
+
+            "review_decision": None,
+            "action_preview": {},
+            "action_args": {},
+        }
+
+
+# ==========================================================
+# FAKE MCP ACTION CLIENT
+# ==========================================================
+
+class FakeActionClient:
+
+    def __init__(self):
+
+        self.calls = []
+
+    async def call_tool(
+        self,
+        tool_name,
+        arguments,
+    ):
+
+        self.calls.append(
+            {
+                "tool_name": tool_name,
+                "arguments": arguments,
+            }
+        )
+
+        if arguments["dry_run"]:
+
+            return {
+                "status": "preview",
+                "message": "Dry-run successful.",
+            }
+
+        return {
+            "status": "success",
+            "message": "Action executed.",
+        }
+
+
+# ==========================================================
+# TEST CASES
+# ==========================================================
+
+class TestP2Workflow(unittest.IsolatedAsyncioTestCase):
+
+    def create_workflow(
+        self,
+        resolver_action="place_hold",
+    ):
+
+        action_client = FakeActionClient()
+
+        workflow = P2Workflow(
+            checkpointer=InMemorySaver(),
+
+            triage_agent=FakeTriageAgent(),
+
+            investigator_agent=FakeInvestigatorAgent(),
+
+            resolver_agent=FakeResolverAgent(
+                action=resolver_action
+            ),
+
+            action_client=action_client,
+        )
+
+        return workflow.build(), action_client
+
+    def initial_state(self):
+
+        return {
+            "thread_id": "test-p2-thread-001",
+            "exception_id": "105",
+            "exception_type": "LOW_READ_QUALITY",
+            "current_status": "INVESTIGATING",
+            "observations": "Poor FASTQ quality.",
+            "review_count": 0,
+        }
+
+    def config(self):
+
+        return {
+            "configurable": {
+                "thread_id": "test-p2-thread-001",
+            }
+        }
+
+    # ------------------------------------------------------
+    # Test 1: Approval executes the action
+    # ------------------------------------------------------
+
+    async def test_approval_executes_action(self):
+
+        graph, client = self.create_workflow()
+
+        result = await graph.ainvoke(
+            self.initial_state(),
+            config=self.config(),
+        )
+
+        # Graph must pause for approval.
+        self.assertTrue(
+            result.get("__interrupt__")
+        )
+
+        # Only dry-run should have happened so far.
+        self.assertEqual(
+            len(client.calls),
+            1,
+        )
+
+        self.assertTrue(
+            client.calls[0]["arguments"]["dry_run"]
+        )
+
+        # Resume with approval.
+        result = await graph.ainvoke(
+            Command(
+                resume={
+                    "decision": "approve",
+                    "reviewer_id": "reviewer-001",
+                    "comment": "Approved.",
+                }
+            ),
+            config=self.config(),
+        )
+
+        self.assertFalse(
+            result.get("__interrupt__")
+        )
+
+        # Actual execution must now have occurred.
+        self.assertEqual(
+            len(client.calls),
+            2,
+        )
+
+        self.assertFalse(
+            client.calls[1]["arguments"]["dry_run"]
+        )
+
+        self.assertEqual(
+            result["action_result"]["status"],
+            "success",
+        )
+
+    # ------------------------------------------------------
+    # Test 2: Rejection prevents execution
+    # ------------------------------------------------------
+
+    async def test_rejection_prevents_action(self):
+
+        graph, client = self.create_workflow()
+
+        result = await graph.ainvoke(
+            self.initial_state(),
+            config=self.config(),
+        )
+
+        self.assertTrue(
+            result.get("__interrupt__")
+        )
+
+        result = await graph.ainvoke(
+            Command(
+                resume={
+                    "decision": "reject",
+                    "reviewer_id": "reviewer-002",
+                    "comment": "Insufficient justification.",
+                }
+            ),
+            config=self.config(),
+        )
+
+        # Only the preview call is allowed.
+        self.assertEqual(
+            len(client.calls),
+            1,
+        )
+
+        self.assertTrue(
+            client.calls[0]["arguments"]["dry_run"]
+        )
+
+        self.assertNotIn(
+            "action_result",
+            result,
+        )
+
+        self.assertIn(
+            "rejected",
+            result["final_report"].lower(),
+        )
+
+    # ------------------------------------------------------
+    # Test 3: No action does not require approval
+    # ------------------------------------------------------
+
+    async def test_no_action_skips_approval(self):
+
+        graph, client = self.create_workflow(
+            resolver_action="no_action"
+        )
+
+        result = await graph.ainvoke(
+            self.initial_state(),
+            config=self.config(),
+        )
+
+        self.assertFalse(
+            result.get("__interrupt__")
+        )
+
+        self.assertEqual(
+            len(client.calls),
+            0,
+        )
+
+        self.assertIn(
+            "no database write",
+            result["final_report"].lower(),
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
