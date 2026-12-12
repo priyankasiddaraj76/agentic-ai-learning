@@ -1,0 +1,44 @@
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: p3-gateway
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  datasource:
+    url: ${P3_DATABASE_URL:jdbc:postgresql://localhost:5433/vectordb}
+    username: ${P3_DATABASE_USERNAME:appuser}
+    password: ${P3_DATABASE_PASSWORD:appsecret}
+    driver-class-name: org.postgresql.Driver
+
+  sql:
+    init:
+      mode: always
+
+p3:
+  backends:
+    p1-base-url: ${P1_BASE_URL:http://localhost:8001}
+    p1-ask-path: ${P1_ASK_PATH:/ask/stream}
+
+    p2-base-url: ${P2_BASE_URL:http://localhost:8000}
+    p2-stream-path: ${P2_STREAM_PATH:/stream-analysis}
+
+  quota:
+    requests-per-minute: 20
+
+  guardrails:
+    max-input-length: 20000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: never
