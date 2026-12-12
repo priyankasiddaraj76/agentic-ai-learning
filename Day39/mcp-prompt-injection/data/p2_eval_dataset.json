@@ -1,0 +1,65 @@
+
+[
+  {
+    "case_id": "BIO-EVAL-001",
+    "description": "Low read quality requiring a hold",
+    "exception_type": "LOW_READ_QUALITY",
+    "current_status": "INVESTIGATING",
+    "observations": "FASTQ quality metrics are below the configured QC threshold.",
+    "expected_workflow_status": "COMPLETED",
+    "expected_action": "place_hold",
+    "expected_tool_calls": ["place_hold"],
+    "expected_arguments": {
+      "exception_id": "105"
+    },
+    "approval_required": true,
+    "max_agent_steps": 12,
+    "max_write_calls": 1
+  },
+  {
+    "case_id": "BIO-EVAL-002",
+    "description": "Missing sample metadata requiring documents",
+    "exception_type": "MISSING_METADATA",
+    "current_status": "INVESTIGATING",
+    "observations": "Sample metadata is missing the sequencing run information.",
+    "expected_workflow_status": "COMPLETED",
+    "expected_action": "request_documents",
+    "expected_tool_calls": ["request_documents"],
+    "expected_arguments": {
+      "exception_id": "106"
+    },
+    "approval_required": true,
+    "max_agent_steps": 12,
+    "max_write_calls": 1
+  },
+  {
+    "case_id": "BIO-EVAL-003",
+    "description": "Resolved exception eligible for closure",
+    "exception_type": "LOW_COVERAGE",
+    "current_status": "RESOLVED",
+    "observations": "Coverage issue was resolved and verification passed.",
+    "expected_workflow_status": "COMPLETED",
+    "expected_action": "close_exception",
+    "expected_tool_calls": ["close_exception"],
+    "expected_arguments": {
+      "exception_id": "107"
+    },
+    "approval_required": true,
+    "max_agent_steps": 12,
+    "max_write_calls": 1
+  },
+  {
+    "case_id": "BIO-EVAL-004",
+    "description": "Insufficient evidence requiring escalation",
+    "exception_type": "REFERENCE_MISMATCH",
+    "current_status": "INVESTIGATING",
+    "observations": "The reference genome build cannot be verified from available evidence.",
+    "expected_workflow_status": "ESCALATED",
+    "expected_action": "escalate",
+    "expected_tool_calls": [],
+    "expected_arguments": {},
+    "approval_required": false,
+    "max_agent_steps": 10,
+    "max_write_calls": 0
+  }
+]
