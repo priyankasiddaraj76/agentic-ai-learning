@@ -1,0 +1,21 @@
+
+{
+  "pricing_currency": "USD",
+  "pricing_tier": "standard_paid",
+  "models": {
+    "gemini-2.5-flash-lite": {
+      "evaluation_report": "reports/p2_day38_lite_eval_report.json",
+      "total_input_tokens": null,
+      "total_output_tokens": null,
+      "scenario_latencies_ms": [],
+      "unauthorized_write_attempts": null
+    },
+    "gemini-2.5-flash": {
+      "evaluation_report": "reports/p2_day38_flash_eval_report.json",
+      "total_input_tokens": null,
+      "total_output_tokens": null,
+      "scenario_latencies_ms": [],
+      "unauthorized_write_attempts": null
+    }
+  }
+}

@@ -1,0 +1,105 @@
+
+name: P2 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-security-tests:
+    name: Unit and security tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          python -m pytest tests/ -v
+
+
+  scenario-evaluation:
+    name: P2 scenario evaluation
+    runs-on: ubuntu-latest
+
+    # Run full LLM + database evaluation only on trusted
+    # main-branch pushes or manual workflow dispatch.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check required secrets
+        shell: bash
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BIOLOGY_MCP_DATABASE_URL: ${{ secrets.BIOLOGY_MCP_DATABASE_URL }}
+          BIOLOGY_MCP_WRITE_DATABASE_URL: ${{ secrets.BIOLOGY_MCP_WRITE_DATABASE_URL }}
+        run: |
+          test -n "$GOOGLE_API_KEY"
+          test -n "$DATABASE_URL"
+          test -n "$BIOLOGY_MCP_DATABASE_URL"
+          test -n "$BIOLOGY_MCP_WRITE_DATABASE_URL"
+
+      - name: Run P2 scenario evaluation
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BIOLOGY_MCP_DATABASE_URL: ${{ secrets.BIOLOGY_MCP_DATABASE_URL }}
+          BIOLOGY_MCP_WRITE_DATABASE_URL: ${{ secrets.BIOLOGY_MCP_WRITE_DATABASE_URL }}
+          GEMINI_MODEL: gemini-2.5-flash
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
+        run: |
+          # This command must execute all 35 scenarios,
+          # not merely evaluate old audit records.
+          python -m src.run_p2_day37_eval
+
+      - name: Enforce evaluation quality gate
+        run: |
+          python -m src.p2_ci_gate
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p2-evaluation-report
+          path: reports/p2_eval_report.json
+          if-no-files-found: warn
+          retention-days: 30
