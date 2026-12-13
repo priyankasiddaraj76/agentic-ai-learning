@@ -1,0 +1,99 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: biology-p2-db
+
+    environment:
+      POSTGRES_DB: vectordb
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - biology_p2_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U appuser -d vectordb
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: p3-redis
+
+    ports:
+      - "6379:6379"
+
+    command: redis-server --appendonly yes
+
+    volumes:
+      - p3_redis_data:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: biology-p2-api
+
+    environment:
+      DATABASE_URL: postgresql://appuser:${POSTGRES_PASSWORD}@db:5432/vectordb
+
+      BIOLOGY_MCP_DATABASE_URL: ${BIOLOGY_MCP_DATABASE_URL_DOCKER}
+      BIOLOGY_MCP_WRITE_DATABASE_URL: ${BIOLOGY_MCP_WRITE_DATABASE_URL_DOCKER}
+
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-http://langfuse:3000}
+
+      PYTHONPATH: /app
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
+
+
+  frontend:
+    build:
+      context: ./frontend/p2-ui
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+
+    container_name: biology-p2-frontend
+
+    depends_on:
+      - api
+
+    ports:
+      - "8080:80"
+
+    restart: unless-stopped
+
+
+volumes:
+  biology_p2_postgres_data:
+  p3_redis_data:

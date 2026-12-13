@@ -1,0 +1,66 @@
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: p3-gateway
+
+  datasource:
+    url: ${P3_DATABASE_URL:jdbc:postgresql://localhost:5433/vectordb}
+    username: ${P3_DATABASE_USERNAME:appuser}
+    password: ${P3_DATABASE_PASSWORD:appsecret}
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+  sql:
+    init:
+      mode: always
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI}
+          audiences:
+            - ${JWT_AUDIENCE}
+
+p3:
+  backends:
+    p1-base-url: ${P1_BASE_URL:http://localhost:8001}
+    p1-ask-path: ${P1_ASK_PATH:/ask/stream}
+
+    p2-base-url: ${P2_BASE_URL:http://localhost:8000}
+    p2-stream-path: ${P2_STREAM_PATH:/stream-analysis}
+    p2-approval-path: ${P2_APPROVAL_PATH:/api/p2/runs/{threadId}/resume}
+
+  quota:
+    requests-per-minute:
+      user: 20
+      team: 200
+
+    tokens-per-day:
+      user: 100000
+      team: 1000000
+
+    max-output-tokens: 2000
+
+    estimated-input-tokens-per-character: 0.25
+
+  guardrails:
+    max-input-length: 20000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: never
