@@ -1,0 +1,30 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, Arial, sans-serif; color: #182230; background: #f4f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 900px; margin: 48px auto; padding: 0 22px; }
+header { margin-bottom: 26px; }
+.eyebrow { color: #2563eb; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+h1 { margin: 8px 0; font-size: clamp(28px, 4vw, 40px); }
+.subtitle { color: #667085; line-height: 1.6; }
+.mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+button { border: 0; border-radius: 10px; padding: 12px 17px; background: #2563eb; color: white; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.mode-selector button { background: white; color: #344054; border: 1px solid #d0d5dd; text-align: left; padding: 16px; }
+.mode-selector button.selected { border: 2px solid #2563eb; background: #eff6ff; }
+.mode-selector small { display: block; color: #667085; margin-top: 5px; }
+.composer, .results { background: white; border: 1px solid #e4e7ec; border-radius: 16px; padding: 22px; box-shadow: 0 3px 12px #1018280a; }
+label { display: block; font-weight: 650; margin-bottom: 10px; }
+textarea { width: 100%; resize: vertical; border: 1px solid #d0d5dd; border-radius: 10px; padding: 13px; font: inherit; line-height: 1.5; }
+textarea:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+.actions, .results-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.route-label, .results-heading span { color: #667085; font-size: 13px; }
+.secondary { background: #475467; }
+.results { margin-top: 22px; }
+.results h2 { margin: 0; font-size: 19px; }
+.empty { color: #98a2b3; }
+.event { border-top: 1px solid #eaecf0; padding: 14px 0; }
+.event-name { display: inline-block; color: #175cd3; font-size: 12px; font-weight: 750; text-transform: uppercase; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, Consolas, monospace; }
+.error { margin: 14px 0; padding: 12px; border-radius: 10px; color: #b42318; background: #fef3f2; }
+footer { color: #98a2b3; font-size: 12px; text-align: center; margin: 24px 0; }
+@media (max-width: 600px) { .mode-selector { grid-template-columns: 1fr; } .actions { flex-wrap: wrap; } }
